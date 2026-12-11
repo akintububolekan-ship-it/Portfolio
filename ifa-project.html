@@ -16,6 +16,36 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -42,7 +72,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--wide-media">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -86,12 +116,17 @@
         </div>
       </div>
 
-      <!-- Hero Image -->
-      <img
-        src="images/UI/Frame 1000005183.svg"
-        alt="IFA AI Mobile App Overview"
+      <!-- Overview Video -->
+      <video
+        src="images/Ifa shorts/Frame 1000005141 8.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        aria-label="IFA AI Mobile App Overview"
         class="project-image project-image--hero"
-      />
+        style="object-fit: cover;"
+      ></video>
 
       <!-- 2. Design Process -->
       <div class="project-content">
@@ -390,24 +425,8 @@
         </div>
       </div>
 
-      <!-- 14. The Homescreen -->
-      <div class="project-content">
-        <div class="project-text project-text--has-image">
-          <p>
-            <strong>The Homescreen :</strong> This is the homescreen, it shows a
-          </p>
-        </div>
-      </div>
-      <div class="project-mockups project-mockups--overlap">
-        <img
-          src="UI\UI\Frame 1000005183.png"
-          alt="The Homescreen Flow"
-          class="project-image"
-        />
-      </div>
-
       <!-- 15. The Voice assist mode Flow -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The Voice assist mode Flow :</strong> This is the Voice
@@ -430,7 +449,7 @@
       </div>
 
       <!-- 16. The Voice select Flow -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The Voice select Flow :</strong> This is the Character voice
@@ -448,26 +467,8 @@
         />
       </div>
 
-      <!-- 17. The Child's mode control -->
-      <div class="project-content">
-        <div class="project-text project-text--has-image">
-          <p>
-            <strong>The Child's mode control :</strong> This flow shows how
-            parents can control the ai output with kids with age and control the
-            content that the kid hears, control screen time etc.
-          </p>
-        </div>
-      </div>
-      <div class="project-mockups project-mockups--overlap">
-        <img
-          src="UI\Dribbble shot HD - 20.png"
-          alt="The Child's Mode Control - Parental Dashboard and Time Allowance"
-          class="project-image"
-        />
-      </div>
-
       <!-- 18. The User Prompting Flow -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The User Prompting Flow :</strong> This screens shows the
@@ -502,7 +503,7 @@
       </div>
 
       <!-- 19. The User Prompting Flow 2 -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The User Prompting Flow 2 :</strong> This screens shows the
@@ -553,10 +554,15 @@
       <!-- 21. Other screens -->
       <div class="project-content">
         <div class="project-text project-text--has-image">
-          <h2>Other screens</h2>
+          <h2 data-include-in-summary>Other screens</h2>
         </div>
       </div>
       <div class="project-mockups project-mockups--overlap">
+        <img
+          src="UI/UI/Frame 1000005183.png"
+          alt="The Homescreen Flow"
+          class="project-image"
+        />
         <img
           src="images/UI/Frame 1000005184.svg"
           alt="Other Screens - Splash and Authentication Flow"
@@ -578,7 +584,7 @@
           class="project-image"
         />
         <img
-          src="UI\Dribbble shot HD - 20.png"
+          src="UI/Dribbble shot HD - 20.png"
           alt="Other Screens - Child Profile & Time Limits"
           class="project-image"
         />

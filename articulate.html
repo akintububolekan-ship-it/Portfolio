@@ -16,6 +16,42 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash,
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script
+      defer
+      src="https://app.clearlook.dev/s/0.4.2/w.js"
+      integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk"
+      crossorigin="anonymous"
+      data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"
+    ></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -42,7 +78,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--wide-media">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -78,7 +114,9 @@
         <div class="project-text">
           <h2>Overview</h2>
           <p>
-            Articulate is a distraction-free, AI-powered desktop environment designed to help users master their pacing, expand their vocabulary, and eliminate filler words through interactive speech practice.
+            Articulate is a distraction-free, AI-powered desktop environment
+            designed to help users master their pacing, expand their vocabulary,
+            and eliminate filler words through interactive speech practice.
           </p>
         </div>
       </div>
@@ -107,7 +145,8 @@
               For the design process, I followed 4 non linear critical steps.
             </p>
             <p class="process-flow">
-              [Empathize] &rarr; [Problem &amp; Goal Definition] &rarr; [Ideation] &rarr; [Prototype &amp; Testing] &rarr; [Iterations]
+              [Empathize] &rarr; [Problem &amp; Goal Definition] &rarr;
+              [Ideation] &rarr; [Prototype &amp; Testing] &rarr; [Iterations]
             </p>
           </div>
         </div>
@@ -127,7 +166,10 @@
           </div>
           <div id="problem-content">
             <p>
-              Clear communication is one of the most valuable skills in the modern world, yet most people struggle to articulate their thoughts under pressure. Whether during a job interview, on a podcast, or in a boardroom, verbal friction holds people back.
+              Clear communication is one of the most valuable skills in the
+              modern world, yet most people struggle to articulate their
+              thoughts under pressure. Whether during a job interview, on a
+              podcast, or in a boardroom, verbal friction holds people back.
             </p>
           </div>
         </div>
@@ -147,7 +189,10 @@
           </div>
           <div id="goal-content">
             <p>
-              The Goal is to provide a judgment-free, data-driven practice environment where users can actively improve their articulation, reduce filler words, and build public speaking confidence through interactive feedback.
+              The Goal is to provide a judgment-free, data-driven practice
+              environment where users can actively improve their articulation,
+              reduce filler words, and build public speaking confidence through
+              interactive feedback.
             </p>
           </div>
         </div>
@@ -167,7 +212,9 @@
           </div>
           <div id="methodology-content">
             <p>
-              To solve the problem I engaged people- including users in similar industries, in series of user interview sessions, and proceeded to design user personas to easily understand the data received.
+              To solve the problem I engaged people- including users in similar
+              industries, in series of user interview sessions, and proceeded to
+              design user personas to easily understand the data received.
             </p>
           </div>
         </div>
@@ -201,11 +248,11 @@
           </div>
           <div id="competitor-content">
             <p>
-              To understand the current landscape of AI communication tools, we evaluated three market leaders based on their primary use cases, user experience (UX), and practice environments.
+              To understand the current landscape of AI communication tools, we
+              evaluated three market leaders based on their primary use cases,
+              user experience (UX), and practice environments.
             </p>
-            <p>
-              The market leaders include:
-            </p>
+            <p>The market leaders include:</p>
             <div class="competitor-brands">
               <div class="competitor-brand">
                 <img
@@ -247,7 +294,9 @@
       <div class="project-content">
         <div class="project-text">
           <p>
-            The current market is missing a safe, private rehearsal environment for nervous speakers. Here is why the existing tools fall short for users like David
+            The current market is missing a safe, private rehearsal environment
+            for nervous speakers. Here is why the existing tools fall short for
+            users like David
           </p>
         </div>
       </div>
@@ -267,13 +316,20 @@
           <div id="insights-content">
             <ol>
               <li>
-                Research shows that up to 75% of people experience some degree of public speaking anxiety, primarily driven by cognitive factors such as the fear of negative evaluation and judgment.
+                Research shows that up to 75% of people experience some degree
+                of public speaking anxiety, primarily driven by cognitive
+                factors such as the fear of negative evaluation and judgment.
               </li>
               <li>
-                A primary cause of speech anxiety is the user's perceived lack of speaking skills, such as relying heavily on filler words or struggling with vocabulary.
+                A primary cause of speech anxiety is the user's perceived lack
+                of speaking skills, such as relying heavily on filler words or
+                struggling with vocabulary.
               </li>
               <li>
-                Effective speech training requires intense focus, but traditional commercial tools often have cluttered interfaces or rely on mobile screens that do not simulate a professional desktop context.
+                Effective speech training requires intense focus, but
+                traditional commercial tools often have cluttered interfaces or
+                rely on mobile screens that do not simulate a professional
+                desktop context.
               </li>
             </ol>
           </div>
@@ -294,20 +350,28 @@
           </div>
           <div id="solution-content">
             <p>
-              I tailored the solution data from the Research insights. It includes:
+              I tailored the solution data from the Research insights. It
+              includes:
             </p>
             <ol>
               <li>
-                <strong>Private AI Speech Studio:</strong> A distraction-free, dark-mode desktop environment built for private, offline-style rehearsal without live-call anxiety.
+                <strong>Private AI Speech Studio:</strong> A distraction-free,
+                dark-mode desktop environment built for private, offline-style
+                rehearsal without live-call anxiety.
               </li>
               <li>
-                <strong>Real-Time Audio Visualization:</strong> Dynamic visual waveforms that provide immediate pacing and volume cues
+                <strong>Real-Time Audio Visualization:</strong> Dynamic visual
+                waveforms that provide immediate pacing and volume cues
               </li>
               <li>
-                <strong>Post-Session Metric Breakdown:</strong> Granular, automated analytics scoring filler-word frequency, speech velocity (WPM), and vocabulary diversity.
+                <strong>Post-Session Metric Breakdown:</strong> Granular,
+                automated analytics scoring filler-word frequency, speech
+                velocity (WPM), and vocabulary diversity.
               </li>
               <li>
-                <strong>Gamified Progress &amp; Reward System:</strong> Interactive benchmarks and skill progression loops designed to lower speaking anxiety and build long-term practice habits.
+                <strong>Gamified Progress &amp; Reward System:</strong>
+                Interactive benchmarks and skill progression loops designed to
+                lower speaking anxiety and build long-term practice habits.
               </li>
             </ol>
           </div>
@@ -319,7 +383,10 @@
         <div class="project-text">
           <h2>Paper wireframes</h2>
           <p>
-            To begin the design stage, I designed the solutions above into a paper wireframe to help give a quick view of what the final design will look like, brainstormed, added and removed ideas, tailoring them to the Solutions above.
+            To begin the design stage, I designed the solutions above into a
+            paper wireframe to help give a quick view of what the final design
+            will look like, brainstormed, added and removed ideas, tailoring
+            them to the Solutions above.
           </p>
         </div>
       </div>
@@ -335,17 +402,17 @@
       <div class="project-content">
         <div class="project-text">
           <h2>The final design</h2>
-          <p>
-            I converted the completed paper wireframes to the HIFI screens.
-          </p>
+          <p>I converted the completed paper wireframes to the HIFI screens.</p>
         </div>
       </div>
 
       <!-- The Learning Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>The Learning Page :</strong> The learning page is where users learn to speak, it shows immediate pacing and volume cues, filler-word frequency, speech velocity (WPM), and vocabulary diversity.
+            <strong>The Homepage :</strong> This is the first page the user sees
+            as he opens the app. It includes options of continuing previous
+            session, favorites, & personas.
           </p>
         </div>
       </div>
@@ -358,10 +425,11 @@
       </div>
 
       <!-- Personas Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>Personas page :</strong> The personas page shows users different personas to help them make their speech better
+            <strong>Personas page :</strong> The personas page shows users
+            different personas to help them make their speech better
           </p>
         </div>
       </div>
@@ -374,10 +442,12 @@
       </div>
 
       <!-- Streaks & Rewards Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>Streaks &amp; Rewards Page :</strong> The integration screens show all added integrations, their states, and what they do. It also shows the way the permitted integrations can be added
+            <strong>Streaks &amp; Rewards Page :</strong> The integration
+            screens show all added integrations, their states, and what they do.
+            It also shows the way the permitted integrations can be added
           </p>
         </div>
       </div>
@@ -390,10 +460,11 @@
       </div>
 
       <!-- How to Start a Session -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>How to start a session :</strong> The personas page shows users different personas to help them make their speech better
+            <strong>How to start a session :</strong> The personas page shows
+            users different personas to help them make their speech better
           </p>
         </div>
       </div>
@@ -441,10 +512,10 @@
       </div>
 
       <!-- Other Screens -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>Other screens :</strong> The integration screens show all added integrations, their states, and what they do. It also shows the way the permitted integrations can be added
+            <strong>Other screens</strong>
           </p>
         </div>
       </div>
@@ -500,17 +571,19 @@
           </div>
           <div id="impacts-content">
             <ol>
+              <li>Projected to Rapidly reduce Filler-Words</li>
+              <li>Lowered Public Speaking Anxiety</li>
               <li>
-                Projected to Rapidly reduce Filler-Words
+                <strong>Accelerated Career Mobility:</strong> By mastering their
+                pacing and expanding their active vocabulary, users can
+                confidently articulate their value in high-stakes environments.
               </li>
               <li>
-                Lowered Public Speaking Anxiety
-              </li>
-              <li>
-                <strong>Accelerated Career Mobility:</strong> By mastering their pacing and expanding their active vocabulary, users can confidently articulate their value in high-stakes environments.
-              </li>
-              <li>
-                <strong>High Daily Active Usage (DAU) via Gamification:</strong> The gamified progression loops and low-friction, dark-mode UI create a "sticky" product. By making practice feel rewarding rather than punishing, the app encourages daily habit formation, driving up user retention.
+                <strong>High Daily Active Usage (DAU) via Gamification:</strong>
+                The gamified progression loops and low-friction, dark-mode UI
+                create a "sticky" product. By making practice feel rewarding
+                rather than punishing, the app encourages daily habit formation,
+                driving up user retention.
               </li>
             </ol>
           </div>
@@ -532,7 +605,8 @@
           <div id="what-i-learnt-content">
             <ol>
               <li>
-                Gamified reward system keeps the users engaged, making practice feel rewarding rather than a stressful commitment
+                Gamified reward system keeps the users engaged, making practice
+                feel rewarding rather than a stressful commitment
               </li>
             </ol>
           </div>

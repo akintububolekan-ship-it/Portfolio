@@ -16,6 +16,36 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -42,7 +72,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--wide-media">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -357,7 +387,7 @@
       </div>
 
       <!-- 12. The Homescreen -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The Homescreen :</strong> This is the homescreen, it shows a quick summary the races a user has recorded, the friends and activites
@@ -371,7 +401,7 @@
       />
 
       <!-- 13. Starting & saving a run -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>Starting &amp; saving a run:</strong> This flow shows how a user start, record and save data from a run
@@ -392,7 +422,7 @@
       </div>
 
       <!-- 14. Socializing in app -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>Socializing in app:</strong> This screens shows how users socialize and meet runners
@@ -406,7 +436,7 @@
       />
 
       <!-- 15. The leaderboard -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The leaderboard:</strong> This gamified Leaderboard allows the app ranks users against their friends and local community based on distance covered and pace.

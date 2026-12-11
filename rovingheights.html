@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rovingheights Case Study — Ola</title>
+    <meta
+      name="description"
+      content="A detailed case study of Rovingheights bookstore and e-commerce platform redesign led by Ola, Lead Product Designer & Manager."
+    />
+    <link rel="icon" type="image/png" href="images/Profile image.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="images/Profile image.png" />
+    <link rel="stylesheet" href="index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
+  </head>
+  <body>
+    <!-- Header / Navigation back -->
+    <header class="project-header">
+      <div class="project-header__inner">
+        <a href="index.html" class="project-header__back">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M19 12H5M5 12L12 19M5 12L12 5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Back
+        </a>
+      </div>
+    </header>
+
+    <main class="project-page project-page--wide-media" data-default-report-view="full">
+      <!-- Top section: Logo + Title + Meta -->
+      <div class="project-content">
+        <div class="project-top">
+          <img
+            src="images/rovingheights-logo.svg"
+            alt="Rovingheights Logo"
+            class="project-logo"
+          />
+        </div>
+
+        <h1 class="project-title">
+          Rovingheights | Optimizing the user Experience to Boost Conversions
+        </h1>
+
+        <div class="project-meta">
+          <div class="project-meta__col">
+            <span class="project-meta__label">Category</span>
+            <span class="project-meta__value">E-Commerce</span>
+          </div>
+          <div class="project-meta__col">
+            <span class="project-meta__label">Year</span>
+            <span class="project-meta__value">2022 - 2023</span>
+          </div>
+          <div class="project-meta__col">
+            <span class="project-meta__label">My role</span>
+            <span class="project-meta__value"
+              >Lead Product Designer &amp; Manager</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Overview -->
+      <div class="project-content">
+        <div class="project-text">
+          <h2>Overview</h2>
+          <p style="margin-bottom: 0">
+            Rovingheights Limited is one of Africa's leading retail and literary
+            bookstores, serving thousands of readers nationwide and
+            internationally through both its physical locations and its flagship
+            e-commerce platform.
+          </p>
+          <div style="margin-top: 16px">
+            <a
+              href="https://rhbooks.com.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="view-live-btn"
+            >
+              <span>View live</span>
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Cover Video -->
+      <video
+        src="images/202611231241.mp4"
+        autoplay=""
+        loop=""
+        muted=""
+        playsinline=""
+        class="project-image project-image--hero"
+      ></video>
+
+      <!-- 3. The Problem -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>The Problem</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('problem-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="problem-content">
+            <p>
+              Despite strong top-of-funnel traffic, high-intent shoppers were
+              landing on our front page and browsing our curated bestseller
+              lists, only to leave without making a purchase.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. The Project Goal -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>The Goal</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('goal-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="goal-content">
+            <p>
+              Our primary objective was to eliminate browsing friction on
+              high-traffic discovery pages so visitors could immediately find
+              books available for purchase. Specifically, we aimed to:
+            </p>
+            <ul>
+              <li>
+                Reduce drop-off and bounce rates at the homepage and bestseller
+                sections.
+              </li>
+              <li>
+                Increase user engagement by encouraging more add-to-cart and
+                wishlist actions.
+              </li>
+              <li>
+                Improve overall conversion rates by turning existing storefront
+                traffic into paying customers.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Research & Discovery -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>Research &amp; Discovery</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('research-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="research-content">
+            <p>
+              To understand what was driving users away, we conducted a targeted
+              behavioral investigation into how visitors interacted with our
+              storefront. By analyzing user journeys and storefront visibility,
+              we uncovered a clear friction point: our highest-visibility
+              placements—the homepage and bestseller pages—were prominently
+              displaying books that were currently out of stock.
+            </p>
+            <p>
+              When users clicked on or scrolled past trending titles only to
+              find they couldn't buy them, it created immediate disappointment
+              and broke their shopping momentum. Instead of searching for
+              alternatives, most users simply abandoned the site.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. The Solution: Design & Engineering Alignment -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>The Solution: Design &amp; Engineering Alignment</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('solution-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="solution-content">
+            <p>
+              Armed with this insight, we made a joint design and engineering
+              decision to overhaul how inventory was surfaced across key
+              discovery areas:
+            </p>
+            <ul>
+              <li>
+                <strong>Automated Inventory Filtering:</strong> We updated our
+                storefront logic to automatically filter out out-of-stock books
+                from the homepage and bestseller sections.
+              </li>
+              <li>
+                <strong>Dynamic Backfilling:</strong> Whenever a top-selling
+                title sold out, the system dynamically replaced its spot with
+                the next available bestseller or a closely related, in-stock
+                title. This ensured that our prime digital real estate always
+                showcased purchasable inventory without requiring manual
+                merchandising updates.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. A/B Testing & Validation -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>A/B Testing &amp; Validation</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('ab-testing-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="ab-testing-content">
+            <p>
+              Before rolling out the changes across the entire platform, we ran
+              a controlled A/B testing session to compare user behavior across
+              both scenarios:
+            </p>
+            <p>
+              Control Group (Variant A): Experienced the existing storefront
+              setup, where top bestseller slots remained static even when books
+              went out of stock.
+            </p>
+            <p>
+              Treatment Group (Variant B): Experienced the updated logic, where
+              out-of-stock titles were automatically hidden and backfilled with
+              the next available bestsellers or related in-stock
+              recommendations.
+            </p>
+            <p>
+              Observing real user behavior side by side confirmed our
+              hypothesis. Users in Variant A frequently hit dead ends, exited
+              early from the bestseller section, and abandoned their sessions.
+              In contrast, users in Variant B interacted much more consistently
+              with the recommendations, smoothly transitioning from browsing to
+              adding available books to their carts and wishlists.
+            </p>
+            <div class="ab-testing-grid">
+              <div class="ab-testing-col">
+                <span class="ab-testing-label">Variant A</span>
+                <img
+                  src="images/Screenshot (2485).png"
+                  alt="A/B Testing - Control Group (Variant A)"
+                  class="project-image"
+                />
+              </div>
+              <div class="ab-testing-col">
+                <span class="ab-testing-label">Variant B</span>
+                <img
+                  src="images/Screenshot (2486).png"
+                  alt="A/B Testing - Treatment Group (Variant B)"
+                  class="project-image"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. The Final Design -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>The Final Design</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('final-design-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="final-design-content">
+            <p>
+              Following the validation of our A/B test, I translated the
+              verified flows into the high-fidelity production
+              screens—integrating automated in-stock backfilling, curated
+              thematic shelves, and seamless instant cart additions into a
+              cohesive, warm editorial experience.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final Design Media -->
+      <div class="project-image-group project-image-group--compact-bottom">
+        <video
+          src="images/202611231241.mp4"
+          autoplay=""
+          loop=""
+          muted=""
+          playsinline=""
+          class="project-image"
+        ></video>
+        <img
+          src="images/Screenshot (2486).png"
+          alt="Rovingheights Final High-Fidelity Design and Catalogue View"
+          class="project-image"
+        />
+      </div>
+
+      <!-- Mini Section: The Bestseller Section Improvements -->
+      <div class="project-mockups">
+        <p class="project-mockup-label">
+          <strong>The Bestseller Section :</strong> To eliminate browsing
+          friction and drop-offs at our primary discovery touchpoint, the
+          bestseller section was redesigned with automated inventory filtering
+          and dynamic in-stock backfilling. When high-demand titles sell out,
+          the system automatically replaces them with available recommendations,
+          allowing readers to explore trending books and add them to cart
+          without dead ends.
+        </p>
+        <video
+          src="images/Export-1795443761449.mp4"
+          autoplay=""
+          loop=""
+          muted=""
+          playsinline=""
+          class="project-image"
+        ></video>
+      </div>
+
+      <!-- 9. The Impact -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>The Impact</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('impact-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="impact-content">
+            <ol>
+              <li>
+                Validating the design through A/B testing gave us the confidence
+                to ship the update permanently, delivering measurable business
+                results:
+              </li>
+              <li>
+                Higher Engagement: Users spent more time exploring available
+                titles rather than hitting friction points.
+              </li>
+              <li>
+                Reduced Drop-Off &amp; Bounce Rates: Fewer visitors abandoned
+                the site at the bestseller section, keeping shoppers deeper in
+                the funnel.
+              </li>
+              <li>
+                Increased Conversions: By consistently presenting ready-to-buy
+                recommendations, we successfully converted more traffic into
+                paying customers and saw a lift in cart and wishlist additions.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. What I Learnt -->
+      <div class="project-content">
+        <div class="project-text">
+          <div class="section-header">
+            <h2>What I Learnt</h2>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('learnt-content', this)"
+            >
+              Close
+            </button>
+          </div>
+          <div id="learnt-content">
+            <p>
+              Designing for avid readers requires balancing commerce with
+              warmth. When dealing with extensive physical catalogs, clarity of
+              typography, legible cover presentation, and predictable
+              interaction design build deeper brand affection than unnecessary
+              visual gimmicks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer" id="footer">
+      <div class="footer__divider"></div>
+      <p class="footer__text">&copy; 2026 Ola. All rights reserved.</p>
+    </footer>
+
+    <script>
+      function toggleSection(id, btn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.style.display === "none") {
+          el.style.display = "";
+          btn.textContent = "Close";
+        } else {
+          el.style.display = "none";
+          btn.textContent = "View";
+        }
+      }
+    </script>
+    <script src="project-back.js"></script>
+  </body>
+</html>

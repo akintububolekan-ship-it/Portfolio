@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ola — Email Design &amp; Lifecycle Marketing Portfolio</title>
+    <meta
+      name="description"
+      content="Ola is an Email Designer and Product Designer specializing in high-converting lifecycle campaigns, e-commerce newsletters, and design systems for global brands."
+    />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ola — Email Design Portfolio" />
+    <meta
+      property="og:description"
+      content="Specialized email template designs, promotional campaigns, and automated flows crafted by Ola."
+    />
+    <meta property="og:image" content="images/No Mile/Frame 1000005226-1.svg" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@Olamilekan_afo" />
+    <meta name="twitter:title" content="Ola — Email Design Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Curated email template designs, promotional campaigns, and brand lifecycle marketing."
+    />
+    <meta
+      name="twitter:image"
+      content="images/No Mile/Frame 1000005226-1.svg"
+    />
+
+    <link rel="icon" type="image/png" href="images/Profile image.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="images/Profile image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+
+    <style>
+      .badge-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 9999px;
+        background: rgba(0, 0, 0, 0.06);
+        color: #555555;
+        margin-left: 6px;
+        font-weight: 500;
+      }
+      .hidden-card {
+        display: none !important;
+      }
+      .nav-email-chip {
+        display: inline-flex;
+        align-items: center;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease,
+          visibility 0.2s;
+        position: static !important;
+        margin-left: auto;
+      }
+      .is-sticky .nav-email-chip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+    </style>
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
+  </head>
+  <body>
+    <main class="portfolio" id="portfolio">
+      <!-- Avatar with interactive dither hover effect -->
+      <canvas
+        class="avatar"
+        id="avatar"
+        width="92"
+        height="92"
+        role="button"
+        tabindex="0"
+        aria-label="Profile image"
+        data-src-default="images/Profile image.png"
+        data-src-hover="images/Image (Profile).svg"
+      ></canvas>
+
+      <!-- Bio / Intro -->
+      <section class="bio" id="bio">
+        <p class="bio__intro">
+          Hi, I'm Ola. I design high-converting
+          <strong>Email templates</strong>.
+        </p>
+        <p class="bio__details">
+          I craft responsive, conversion-focused email templates across diverse
+          industries — including E-Commerce &amp; Direct-to-Consumer (D2C), SaaS
+          &amp; Fintech, Media, Entertainment Etc.
+        </p>
+        <p class="bio__social">
+          You can grab my
+          <a
+            href="https://drive.google.com/file/d/1SPlLO8AcPkd9h8EI_an94EAfdphumO-Z/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-chip"
+            id="link-resume"
+            data-tool="resume"
+            ><svg
+              class="tool-icon"
+              viewBox="0 0 16 18"
+              width="12"
+              height="13.5"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M3 0C1.895 0 1 0.895 1 2V16C1 17.105 1.895 18 3 18H13C14.105 18 15 17.105 15 16V5L10 0H3ZM8 4.5C6.895 4.5 6 5.395 6 6.5C6 7.605 6.895 8.5 8 8.5C9.105 8.5 10 7.605 10 6.5C10 5.395 9.105 4.5 8 4.5ZM4 14C4 11.8 5.8 10.5 8 10.5C10.2 10.5 12 11.8 12 14C12 14.5 11.6 15 11 15H5C4.4 15 4 14.5 4 14Z"
+              /></svg
+            ><span>Resume</span></a
+          >
+          &amp; find me on
+          <a
+            href="https://x.com/Olamilekan_afo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-chip"
+            id="link-x"
+            data-tool="twitter"
+            ><svg
+              class="tool-icon"
+              viewBox="0 0 24 24"
+              width="12"
+              height="12"
+              fill="currentColor"
+            >
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+              /></svg
+            ><span>Twitter</span></a
+          >,
+          <a
+            href="https://t.co/Vveo56NWss"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-chip"
+            id="link-dribbble"
+            data-tool="dribbble"
+            ><svg
+              class="tool-icon"
+              viewBox="0 0 24 24"
+              width="13"
+              height="13"
+              fill="none"
+            >
+              <defs>
+                <mask id="dribbble-fill-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                  <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                  <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                </mask>
+              </defs>
+              <circle cx="12" cy="12" r="10" fill="currentColor" mask="url(#dribbble-fill-mask)" />
+            </svg
+            ><span>Dribbble</span></a
+          >, and
+          <a
+            href="https://www.instagram.com/olamilekan_design0/?__pwa=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-chip"
+            id="link-instagram"
+            data-tool="instagram"
+            ><svg
+              class="tool-icon"
+              viewBox="0 0 24 24"
+              width="13"
+              height="13"
+              fill="none"
+            >
+              <defs>
+                <mask id="insta-fill-mask">
+                  <rect width="24" height="24" fill="white" />
+                  <circle cx="12" cy="12" r="4.3" fill="none" stroke="black" stroke-width="2" />
+                  <circle cx="17.3" cy="6.7" r="1.3" fill="black" />
+                </mask>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor" mask="url(#insta-fill-mask)" />
+            </svg
+            ><span>Instagram</span></a
+          >
+        </p>
+        <p class="bio__reach">
+          Or reach me via
+          <a
+            href="mailto:Akintububolekan@gmail.com"
+            class="social-chip"
+            id="link-email"
+            data-tool="gmail"
+          >
+            <svg
+              class="tool-icon"
+              viewBox="0 0 192 192"
+              width="14"
+              height="14"
+              fill="none"
+            >
+              <path
+                fill="url(#gmail-a)"
+                d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"
+              />
+              <path
+                fill="#fc413d"
+                d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"
+              />
+              <path
+                fill="url(#gmail-b)"
+                d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"
+              />
+              <defs>
+                <linearGradient
+                  id="gmail-a"
+                  x1="165"
+                  x2="165"
+                  y1="44"
+                  y2="166"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#60d673" />
+                  <stop offset=".17" stop-color="#42c868" />
+                  <stop offset=".39" stop-color="#0ebc5f" />
+                  <stop offset=".62" stop-color="#00a9bb" />
+                  <stop offset=".86" stop-color="#3c90ff" />
+                  <stop offset="1" stop-color="#3186ff" />
+                </linearGradient>
+                <linearGradient
+                  id="gmail-b"
+                  x1="8"
+                  x2="184"
+                  y1="46.13"
+                  y2="46.13"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset=".08" stop-color="#ff63a0" />
+                  <stop offset=".3" stop-color="#fc413d" />
+                  <stop offset=".5" stop-color="#fc413d" />
+                  <stop offset=".65" stop-color="#fc413d" />
+                  <stop offset=".72" stop-color="#fc5c30" />
+                  <stop offset=".86" stop-color="#feb10c" />
+                  <stop offset=".91" stop-color="#fec700" />
+                  <stop offset=".96" stop-color="#ffdb0f" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>Email</span>
+          </a>
+        </p>
+      </section>
+
+      <!-- Hatched Divider & Sticky Nav Bar with Filter Options -->
+      <div class="hatched-divider" aria-hidden="true"></div>
+      <div class="tabs-wrapper" id="tabs-wrapper">
+        <div class="tabs-container" id="tabs-container">
+          <div class="tabs-left">
+            <nav
+              class="tabs"
+              id="tabs"
+              aria-label="Email portfolio category filters"
+            >
+              <button
+                class="tabs__item tabs__item--active"
+                data-filter="all"
+                id="filter-all"
+              >
+                All Templates <span class="badge-counter">5</span>
+              </button>
+              <button
+                class="tabs__item"
+                data-filter="ecommerce"
+                id="filter-ecommerce"
+              >
+                E-Commerce &amp; Retail
+              </button>
+              <button
+                class="tabs__item"
+                data-filter="lifestyle"
+                id="filter-lifestyle"
+              >
+                Lifestyle &amp; Travel
+              </button>
+            </nav>
+          </div>
+          <a
+            href="mailto:Akintububolekan@gmail.com"
+            class="social-chip nav-email-chip"
+            id="link-nav-email"
+            data-tool="gmail"
+          >
+            <svg
+              class="tool-icon"
+              viewBox="0 0 192 192"
+              width="14"
+              height="14"
+              fill="none"
+            >
+              <path
+                fill="url(#gmail-nav-chip-a)"
+                d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"
+              />
+              <path
+                fill="#fc413d"
+                d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"
+              />
+              <path
+                fill="url(#gmail-nav-chip-b)"
+                d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"
+              />
+              <defs>
+                <linearGradient
+                  id="gmail-nav-chip-a"
+                  x1="165"
+                  x2="165"
+                  y1="44"
+                  y2="166"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop stop-color="#60d673" />
+                  <stop offset=".17" stop-color="#42c868" />
+                  <stop offset=".39" stop-color="#0ebc5f" />
+                  <stop offset=".62" stop-color="#00a9bb" />
+                  <stop offset=".86" stop-color="#3c90ff" />
+                  <stop offset="1" stop-color="#3186ff" />
+                </linearGradient>
+                <linearGradient
+                  id="gmail-nav-chip-b"
+                  x1="8"
+                  x2="184"
+                  y1="46.13"
+                  y2="46.13"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset=".08" stop-color="#ff63a0" />
+                  <stop offset=".3" stop-color="#fc413d" />
+                  <stop offset=".5" stop-color="#fc413d" />
+                  <stop offset=".65" stop-color="#fc413d" />
+                  <stop offset=".72" stop-color="#fc5c30" />
+                  <stop offset=".86" stop-color="#feb10c" />
+                  <stop offset=".91" stop-color="#fec700" />
+                  <stop offset=".96" stop-color="#ffdb0f" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>Email</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Email Templates Grid -->
+      <section
+        class="tab-content tab-content--active"
+        id="content-email-templates"
+        aria-label="Email templates collection"
+      >
+        <!-- 1. No Mile -->
+        <a
+          href="no-mile.html"
+          class="project-card"
+          id="project-no-mile"
+          data-category="ecommerce"
+        >
+          <div class="project-card__image-container">
+            <img
+              src="images/No Mile/Frame 1000005226-1.svg"
+              alt="No Mile Hero Mockup"
+              class="project-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-card__info">
+            <h3 class="project-card__title">No mile</h3>
+            <p class="project-card__desc">
+              Artisan Ice Cream &amp; Desserts (F&amp;B)
+            </p>
+          </div>
+        </a>
+
+        <!-- 2. Radiant Glow -->
+        <a
+          href="radiant-glow.html"
+          class="project-card"
+          id="project-radiant-glow"
+          data-category="ecommerce"
+        >
+          <div class="project-card__image-container">
+            <img
+              src="images/Radiant glow/Frame 85.svg"
+              alt="Radiant glow Skincare &amp; Beauty"
+              class="project-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-card__info">
+            <h3 class="project-card__title">Radiant glow</h3>
+            <p class="project-card__desc">Skincare &amp; Beauty</p>
+          </div>
+        </a>
+
+        <!-- 3. Openhouse Cinemas -->
+        <a
+          href="openhouse-cinemas.html"
+          class="project-card"
+          id="project-openhouse-cinemas"
+          data-category="lifestyle"
+        >
+          <div class="project-card__image-container">
+            <img
+              src="images/Open house/Frame 1000005228.svg"
+              alt="Openhouse cinemas Entertainment &amp; Ticketing"
+              class="project-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-card__info">
+            <h3 class="project-card__title">Openhouse cinemas</h3>
+            <p class="project-card__desc">Entertainment &amp; Ticketing</p>
+          </div>
+        </a>
+
+        <!-- 4. Baze Air -->
+        <a
+          href="baze-air.html"
+          class="project-card"
+          id="project-baze-air"
+          data-category="lifestyle"
+        >
+          <div class="project-card__image-container">
+            <img
+              src="images/Baze air/Frame 86.svg"
+              alt="Baze air Airline &amp; Travel Booking"
+              class="project-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-card__info">
+            <h3 class="project-card__title">Baze air</h3>
+            <p class="project-card__desc">Airline &amp; Travel Booking</p>
+          </div>
+        </a>
+
+        <!-- 5. Marigo Furnitures -->
+        <a
+          href="marigo-furnitures.html"
+          class="project-card"
+          id="project-marigo-furnitures"
+          data-category="ecommerce"
+        >
+          <div class="project-card__image-container">
+            <img
+              src="images/Marigo/Frame 87.svg"
+              alt="Marigo furnitures Modern Living &amp; Home Decor"
+              class="project-card__image"
+              loading="lazy"
+            />
+          </div>
+          <div class="project-card__info">
+            <h3 class="project-card__title">Marigo furnitures</h3>
+            <p class="project-card__desc">Modern Living &amp; Home Decor</p>
+          </div>
+        </a>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+      <div class="footer__divider"></div>
+      <p class="footer__text">&copy; 2026 Ola. All rights reserved.</p>
+    </footer>
+
+    <!-- Interactive Scripts: Filtering, Sticky Nav, Dither Canvas -->
+    <script>
+      // 1. Filter functionality
+      const filterBtns = document.querySelectorAll(".tabs__item");
+      const cards = document.querySelectorAll(".project-card");
+
+      function filterProjects(category) {
+        filterBtns.forEach((btn) => {
+          if (btn.dataset.filter === category) {
+            btn.classList.add("tabs__item--active");
+          } else {
+            btn.classList.remove("tabs__item--active");
+          }
+        });
+
+        cards.forEach((card) => {
+          const cardCat = card.dataset.category;
+          if (category === "all" || cardCat === category) {
+            card.classList.remove("hidden-card");
+          } else {
+            card.classList.add("hidden-card");
+          }
+        });
+
+        try {
+          sessionStorage.setItem("emailPortfolioFilter", category);
+        } catch (e) {}
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterProjects(btn.dataset.filter);
+        });
+      });
+
+      // Restore filter if previously selected
+      try {
+        const saved = sessionStorage.getItem("emailPortfolioFilter");
+        if (saved && document.querySelector(`[data-filter="${saved}"]`)) {
+          filterProjects(saved);
+        }
+      } catch (e) {}
+
+      // 2. Sticky Nav Logic
+      const bio = document.getElementById("bio");
+      const tabsWrapper = document.getElementById("tabs-wrapper");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.boundingClientRect.bottom < 0) {
+              tabsWrapper.classList.add("is-sticky");
+            } else {
+              tabsWrapper.classList.remove("is-sticky");
+            }
+          });
+        },
+        { threshold: 0 },
+      );
+      if (bio) observer.observe(bio);
+
+      // 3. Dither Hover Effect for Profile Avatar
+      const avatarCanvas = document.getElementById("avatar");
+      if (avatarCanvas) {
+        const ctx = avatarCanvas.getContext("2d");
+        const defaultSrc = avatarCanvas.getAttribute("data-src-default");
+        const hoverSrc = avatarCanvas.getAttribute("data-src-hover");
+
+        let imgDefault = new Image();
+        let imgHover = new Image();
+
+        const bayerMatrix = [
+          [0, 8, 2, 10],
+          [12, 4, 14, 6],
+          [3, 11, 1, 9],
+          [15, 7, 13, 5],
+        ];
+
+        let ditherProgress = 0;
+        let ditherAnimationId = null;
+        let imagesLoaded = 0;
+
+        const renderDither = () => {
+          if (imagesLoaded < 2) return;
+
+          const w = avatarCanvas.width;
+          const h = avatarCanvas.height;
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(imgDefault, 0, 0, w, h);
+
+          if (ditherProgress > 0) {
+            const offCanvas = document.createElement("canvas");
+            offCanvas.width = w;
+            offCanvas.height = h;
+            const offCtx = offCanvas.getContext("2d");
+            offCtx.drawImage(imgHover, 0, 0, w, h);
+
+            const hoverData = offCtx.getImageData(0, 0, w, h);
+            const targetData = ctx.getImageData(0, 0, w, h);
+            const threshold = ditherProgress * 17;
+
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const bayerY = Math.floor(y / 2) % 4;
+                const bayerX = Math.floor(x / 2) % 4;
+                const bayerValue = bayerMatrix[bayerY][bayerX];
+
+                if (bayerValue < threshold) {
+                  const idx = (y * w + x) * 4;
+                  const alphaHover = hoverData.data[idx + 3] / 255;
+
+                  if (alphaHover > 0) {
+                    const alphaBase = targetData.data[idx + 3] / 255;
+                    const outAlpha = alphaHover + alphaBase * (1 - alphaHover);
+
+                    targetData.data[idx] =
+                      (hoverData.data[idx] * alphaHover +
+                        targetData.data[idx] * alphaBase * (1 - alphaHover)) /
+                      outAlpha;
+                    targetData.data[idx + 1] =
+                      (hoverData.data[idx + 1] * alphaHover +
+                        targetData.data[idx + 1] *
+                          alphaBase *
+                          (1 - alphaHover)) /
+                      outAlpha;
+                    targetData.data[idx + 2] =
+                      (hoverData.data[idx + 2] * alphaHover +
+                        targetData.data[idx + 2] *
+                          alphaBase *
+                          (1 - alphaHover)) /
+                      outAlpha;
+                    targetData.data[idx + 3] = outAlpha * 255;
+                  }
+                }
+              }
+            }
+            ctx.putImageData(targetData, 0, 0);
+          }
+        };
+
+        const checkLoad = () => {
+          imagesLoaded++;
+          if (imagesLoaded === 2) renderDither();
+        };
+
+        imgDefault.onload = checkLoad;
+        imgHover.onload = checkLoad;
+
+        imgDefault.src = defaultSrc;
+        imgHover.src = hoverSrc;
+
+        const animateDither = (target) => {
+          if (ditherAnimationId) cancelAnimationFrame(ditherAnimationId);
+
+          const step = () => {
+            const diff = target - ditherProgress;
+            if (Math.abs(diff) < 0.01) {
+              ditherProgress = target;
+              renderDither();
+              return;
+            }
+            ditherProgress += diff * 0.15;
+            renderDither();
+            ditherAnimationId = requestAnimationFrame(step);
+          };
+          step();
+        };
+
+        let returnTimer = null;
+        let isTouch = false;
+
+        const triggerReveal = () => {
+          if (returnTimer) {
+            clearTimeout(returnTimer);
+            returnTimer = null;
+          }
+          animateDither(1);
+          returnTimer = setTimeout(() => {
+            animateDither(0);
+            returnTimer = null;
+          }, 700);
+        };
+
+        avatarCanvas.addEventListener(
+          "touchstart",
+          () => {
+            isTouch = true;
+          },
+          { passive: true },
+        );
+        avatarCanvas.addEventListener("mouseenter", () => {
+          if (isTouch || window.matchMedia("(hover: none)").matches) return;
+          animateDither(1);
+        });
+        avatarCanvas.addEventListener("mouseleave", () => {
+          if (isTouch || window.matchMedia("(hover: none)").matches) return;
+          animateDither(0);
+        });
+        avatarCanvas.addEventListener("click", () => {
+          triggerReveal();
+        });
+        avatarCanvas.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerReveal();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

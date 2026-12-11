@@ -1,25 +1,208 @@
 (function () {
+  // Clean URL rewrite: Strip .html extension from the address bar on inner pages
+  (function cleanUrlBar() {
+    try {
+      if (
+        window.history &&
+        window.history.replaceState &&
+        window.location.protocol.startsWith("http")
+      ) {
+        var p = window.location.pathname;
+        if (p.endsWith(".html")) {
+          var clean = p.slice(0, -5);
+          if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+          window.history.replaceState(
+            null,
+            "",
+            clean + window.location.search + window.location.hash
+          );
+        }
+      }
+    } catch (e) {}
+  })();
+
   function setupBackLink() {
     const backLink = document.querySelector(".project-header__back");
     if (!backLink) return;
+
+    let targetUrl = "index.html";
     try {
-      const savedTab =
-        sessionStorage.getItem("portfolioActiveTab") ||
-        localStorage.getItem("portfolioActiveTab");
-      if (savedTab) {
-        backLink.setAttribute("href", "index.html#" + savedTab);
+      if (
+        document.referrer &&
+        (document.referrer.includes("email-templates.html") ||
+          document.referrer.includes("motion.html") ||
+          document.referrer.includes("character-animation.html"))
+      ) {
+        targetUrl = document.referrer;
+      } else {
+        const savedTab =
+          sessionStorage.getItem("portfolioActiveTab") ||
+          localStorage.getItem("portfolioActiveTab");
+        if (savedTab) {
+          targetUrl = "index.html#" + savedTab;
+        }
       }
     } catch (e) {}
+
+    backLink.setAttribute("href", targetUrl);
+
+    // Left chevron icon matching reference design specification
+    backLink.innerHTML = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span class="case-study-nav__label">Back</span>
+    `;
+
     backLink.addEventListener("click", (e) => {
-      if (
-        window.history.length > 1 &&
-        document.referrer &&
-        document.referrer.includes(window.location.host)
-      ) {
-        e.preventDefault();
-        window.history.back();
-      }
+      e.preventDefault();
+      window.location.href = backLink.getAttribute("href") || "index.html";
     });
+  }
+
+  function setupMobileTopbar() {
+    let topbar = document.querySelector(".mobile-topbar");
+    if (!topbar) {
+      topbar = document.createElement("div");
+      topbar.className = "mobile-topbar";
+
+      // Project info (Logo ALONE, displayed ONLY when scrolled)
+      const logoImg = document.querySelector(".project-logo");
+      const titleEl = document.querySelector(".project-title");
+      const logoSrc = logoImg ? (logoImg.getAttribute("src") || logoImg.src) : "";
+      let rawTitle = "";
+      if (titleEl) {
+        const clone = titleEl.cloneNode(true);
+        const btns = clone.querySelectorAll("button, .section-header__action");
+        btns.forEach((b) => b.remove());
+        rawTitle = clone.textContent.trim().split("|")[0].trim();
+      }
+
+      const projectDiv = document.createElement("div");
+      projectDiv.className = "mobile-topbar__project";
+      projectDiv.setAttribute("role", "button");
+      projectDiv.setAttribute("tabindex", "0");
+      projectDiv.setAttribute("aria-label", "Scroll to top" + (rawTitle ? ` - ${rawTitle}` : ""));
+
+      if (logoSrc) {
+        const img = document.createElement("img");
+        img.className = "mobile-topbar__logo";
+        img.src = logoSrc;
+        img.alt = (rawTitle || "Project") + " Logo";
+        projectDiv.appendChild(img);
+      }
+
+      if (rawTitle) {
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "mobile-topbar__name";
+        nameSpan.textContent = rawTitle;
+        projectDiv.appendChild(nameSpan);
+      }
+
+      projectDiv.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      projectDiv.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      topbar.appendChild(projectDiv);
+      document.body.prepend(topbar);
+    }
+
+    let isScrolled = false;
+    function onScrollTopbar() {
+      if (window.innerWidth > 768) return;
+      const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+      const shouldBeScrolled = scrollY > 50;
+      if (shouldBeScrolled !== isScrolled) {
+        isScrolled = shouldBeScrolled;
+        if (isScrolled) {
+          topbar.classList.add("mobile-topbar--visible");
+        } else {
+          topbar.classList.remove("mobile-topbar--visible");
+        }
+      }
+    }
+
+    window.addEventListener("scroll", onScrollTopbar, { passive: true });
+    onScrollTopbar();
+  }
+
+  function setupCaseStudySections(main, sections) {
+    sections.forEach((section, index) => {
+      const heading = section.element;
+      let header = heading.closest(".section-header");
+      if (!header) {
+        header = document.createElement("div");
+        header.className = "section-header";
+        heading.before(header);
+        header.appendChild(heading);
+      }
+
+      let button = header.querySelector(".section-header__action");
+      if (!button) {
+        button = document.createElement("button");
+        button.className = "section-header__action";
+        header.appendChild(button);
+      }
+      button.type = "button";
+      button.removeAttribute("onclick");
+
+      const nextBlock = sections[index + 1]?.element.closest(".project-content");
+      const content = [];
+      // Include media and text after the heading block, up to the next section.
+      for (let block = header; block !== main; block = block.parentElement) {
+        for (let sibling = block.nextElementSibling; sibling && sibling !== nextBlock; sibling = sibling.nextElementSibling) {
+          content.push(sibling);
+        }
+      }
+      section.blocks = [heading.closest(".project-content"), ...content.filter((element) => element.parentElement === main)];
+
+      const initiallyExpanded = button.textContent.trim() !== "View";
+      const controlledIds = content.map((element, contentIndex) => {
+        element.classList.add("case-study-section__content");
+        if (!initiallyExpanded && element.style.display === "none") {
+          element.style.removeProperty("display");
+        }
+        if (!element.id) element.id = `${section.id}-panel-${contentIndex + 1}`;
+        return element.id;
+      });
+      button.setAttribute("aria-controls", controlledIds.join(" "));
+
+      function setExpanded(expanded) {
+        content.forEach((element) => { element.hidden = !expanded; });
+        const action = expanded ? "Close" : "View";
+        button.textContent = action;
+        button.setAttribute("aria-label", `${action} ${section.text}`);
+        button.setAttribute("aria-expanded", String(expanded));
+      }
+
+      button.addEventListener("click", () => {
+        setExpanded(button.getAttribute("aria-expanded") !== "true");
+      });
+      section.expand = () => setExpanded(true);
+      setExpanded(initiallyExpanded);
+    });
+  }
+
+  function openCaseStudySection(section) {
+    if (section.expand) {
+      section.expand();
+      return;
+    }
+
+    const content = section.element.closest(".project-content");
+    const collapsible = content?.querySelector('[id$="-content"]');
+    if (collapsible?.style.display === "none") {
+      collapsible.style.display = "";
+      const button = content.querySelector(".section-header__action");
+      if (button) button.textContent = "Close";
+    }
   }
 
   function setupCaseStudyNav() {
@@ -39,7 +222,7 @@
 
     if (headings.length === 0) return;
 
-    const sections = [];
+    const allSections = [];
     headings.forEach((h2, index) => {
       // Clean up text: remove any "Close" or "View" button text
       const clone = h2.cloneNode(true);
@@ -59,14 +242,21 @@
       }
       h2.style.scrollMarginTop = "84px";
 
-      sections.push({
+      allSections.push({
         id: id,
         text: rawText,
         element: h2
       });
     });
 
+    let sections = allSections;
+    const supportsReportViews = main.classList.contains("project-page--wide-media");
+    if (supportsReportViews) {
+      setupCaseStudySections(main, allSections);
+    }
     if (sections.length < 2) return;
+
+    document.body.classList.add("has-case-study-nav");
 
     // Check if nav already exists
     let nav = document.querySelector(".case-study-nav");
@@ -79,88 +269,122 @@
       nav.innerHTML = "";
     }
 
+    // Top "< Back" link inside sidebar navigation
+    let navBackUrl = "index.html";
+    try {
+      if (
+        document.referrer &&
+        (document.referrer.includes("email-templates.html") ||
+          document.referrer.includes("motion.html") ||
+          document.referrer.includes("character-animation.html"))
+      ) {
+        navBackUrl = document.referrer;
+      } else {
+        const savedTab =
+          sessionStorage.getItem("portfolioActiveTab") ||
+          localStorage.getItem("portfolioActiveTab");
+        if (savedTab) {
+          navBackUrl = "index.html#" + savedTab;
+        }
+      }
+    } catch (e) {}
+
+    const navBack = document.createElement("a");
+    navBack.className = "case-study-nav__back";
+    navBack.href = navBackUrl;
+    navBack.setAttribute("aria-label", "Back to portfolio");
+    navBack.innerHTML = `
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    `;
+    navBack.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.location.href = navBack.getAttribute("href") || "index.html";
+    });
+    nav.appendChild(navBack);
+
+    const sectionLabel = document.createElement("span");
+    sectionLabel.className = "case-study-nav__tooltip";
+    sectionLabel.setAttribute("aria-hidden", "true");
+    sectionLabel.hidden = true;
+    nav.after(sectionLabel);
+
+    let hoveredLink = null;
+    let focusedLink = null;
+    let sectionLabelTimeout;
+
+    function updateSectionLabel() {
+      const link = hoveredLink || focusedLink;
+      if (!link) {
+        sectionLabel.hidden = true;
+        return;
+      }
+
+      const row = link.getBoundingClientRect();
+      const rail = nav.getBoundingClientRect();
+      const center = row.top + row.height / 2;
+      sectionLabel.hidden = center <= rail.top || center >= rail.bottom;
+      sectionLabel.textContent = link === navBack ? "Back" : link.textContent;
+      sectionLabel.style.left = `${rail.right + 4}px`;
+      sectionLabel.style.top = `${center}px`;
+    }
+
     const links = [];
-    sections.forEach((sec, idx) => {
+    sections.forEach((sec) => {
       const a = document.createElement("a");
-      a.className = "case-study-nav__link" + (idx === 0 ? " case-study-nav__link--active" : "");
+      a.className = "case-study-nav__link";
       a.href = "#" + sec.id;
       a.setAttribute("data-target-id", sec.id);
-      a.textContent = sec.text;
+      const label = document.createElement("span");
+      label.className = "case-study-nav__label";
+      label.textContent = sec.text;
+      a.appendChild(label);
+
+      a.addEventListener("focus", () => {
+        focusedLink = a;
+        updateSectionLabel();
+      });
+      a.addEventListener("blur", () => {
+        clearTimeout(sectionLabelTimeout);
+        focusedLink = null;
+        updateSectionLabel();
+      });
 
       a.addEventListener("click", (e) => {
         e.preventDefault();
-        const target = document.getElementById(sec.id);
-        if (target) {
-          // If the section is inside a collapsed container, open it!
-          const content = target.closest(".project-content");
-          if (content) {
-            const collapsible = content.querySelector('[id$="-content"]');
-            if (collapsible && collapsible.style.display === "none") {
-              collapsible.style.display = "";
-              const btn = content.querySelector(".section-header__action");
-              if (btn) btn.textContent = "Close";
-            }
-          }
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-          setActive(sec.id);
-        }
+        a.focus({ preventScroll: true });
+        focusedLink = a;
+        updateSectionLabel();
+        clearTimeout(sectionLabelTimeout);
+        sectionLabelTimeout = setTimeout(() => {
+          if (hoveredLink === a) hoveredLink = null;
+          if (focusedLink === a) focusedLink = null;
+          updateSectionLabel();
+        }, 2000);
+        openCaseStudySection(sec);
+        sec.element.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActive(sec.id);
       });
 
       nav.appendChild(a);
+      sec.link = a;
       links.push(a);
     });
-
-    // ===== Haptic & Audio Section Transition Feedback (iOS & Android) =====
-    let audioCtx = null;
-    let isAudioUnlocked = false;
-
-    function initAudioSession() {
-      // Set to 'ambient' so the browser naturally adopts the user's phone settings:
-      // - Respects the hardware mute / silent switch (automatically silenced when phone is set to silent)
-      // - Respects system ringer volume and lock state
-      // - Mixes cleanly with any background audio/music without interrupting
-      if (typeof navigator !== "undefined" && "audioSession" in navigator) {
-        try {
-          navigator.audioSession.type = "ambient";
-        } catch (e) {}
-      }
+    for (const link of [navBack, ...links]) {
+      link.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        hoveredLink = link;
+        updateSectionLabel();
+      });
+      link.addEventListener("pointerleave", () => {
+        if (hoveredLink !== link) return;
+        hoveredLink = null;
+        updateSectionLabel();
+      });
     }
-
-    function getAudioContext() {
-      if (!audioCtx) {
-        initAudioSession();
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
-      }
-      return audioCtx;
-    }
-
-    function unlockAudio() {
-      initAudioSession();
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {});
-      }
-      // Essential iOS Safari hardware priming: play 1 silent sample synchronously during user touch
-      if (!isAudioUnlocked) {
-        try {
-          const buf = ctx.createBuffer(1, 1, 22050);
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          src.connect(ctx.destination);
-          src.start(0);
-          isAudioUnlocked = true;
-        } catch (e) {}
-      }
-    }
-
-    // Listen to touch/pointer user gestures so iOS unlocks Web Audio immediately on first touch
-    ["touchstart", "touchend", "touchmove", "pointerdown", "pointerup", "mousedown", "click", "keydown", "scroll"].forEach((evt) => {
-      window.addEventListener(evt, unlockAudio, { passive: true });
-    });
+    nav.addEventListener("scroll", updateSectionLabel, { passive: true });
+    window.addEventListener("resize", updateSectionLabel);
 
     function triggerHaptic() {
       // Respect user accessibility settings if reduced motion is requested
@@ -207,49 +431,6 @@
       } catch (e) {}
     }
 
-    function triggerTone(ctx) {
-      try {
-        const now = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        // Crisp, mechanical rotary dial click optimized for mobile/iPhone speakers:
-        // Sweeps quickly from 850Hz down to 220Hz in 25ms so it resonates clearly through iPhone bottom speakers
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(850, now);
-        osc.frequency.exponentialRampToValueAtTime(220, now + 0.025);
-
-        // Volume envelope scaled to 0.50 (50% amplitude) so output is exactly half of the volume the phone is set to:
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.5, now + 0.002);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(now);
-        osc.stop(now + 0.032);
-      } catch (e) {}
-    }
-
-    function playSectionFeedback() {
-      // 1. Haptics (Vibration API on Android + Taptic Engine switch trigger on iOS)
-      triggerHaptic();
-
-      // 2. Audible subtle mechanical click (Web Audio + ambient audio routing respecting silent switch)
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        if (ctx.state === "suspended") {
-          ctx.resume().then(() => {
-            triggerTone(ctx);
-          }).catch(() => {});
-        } else {
-          triggerTone(ctx);
-        }
-      } catch (e) {}
-    }
-
     let lastActiveId = null;
     let isInitialLoad = true;
     let onSectionChangeCallback = null;
@@ -258,7 +439,7 @@
       if (activeId === lastActiveId) return;
 
       if (triggerFeedback && !isInitialLoad && lastActiveId !== null) {
-        playSectionFeedback();
+        triggerHaptic();
       }
 
       lastActiveId = activeId;
@@ -267,8 +448,10 @@
       links.forEach((a) => {
         if (a.getAttribute("data-target-id") === activeId) {
           a.classList.add("case-study-nav__link--active");
+          a.setAttribute("aria-current", "location");
         } else {
           a.classList.remove("case-study-nav__link--active");
+          a.removeAttribute("aria-current");
         }
       });
 
@@ -309,8 +492,9 @@
       });
     }
 
-    window.addEventListener("scroll", onScrollSpy, { passive: true });
     setActive(sections[0].id, false);
+    if (supportsReportViews) setupReportView();
+    window.addEventListener("scroll", onScrollSpy, { passive: true });
 
     // ===== MOBILE SECTION INDICATOR BUBBLE (ATTACHED TO MAIN SCROLL) =====
     let showMobileBubble = null;
@@ -321,6 +505,62 @@
         showMobileBubble(sec, true);
       }
     };
+
+    function setupReportView() {
+      const summaryTitles = /^(?:the )?(?:overview|problem|(?:project )?goal|solution|final design|what i learnt|iterations)(?:\s*:.*)?$/i;
+      const summarySections = allSections.filter((section) =>
+        summaryTitles.test(section.text) || section.element.hasAttribute("data-include-in-summary")
+      );
+      if (!summarySections.length) return;
+
+      const picker = document.createElement("div");
+      picker.className = "case-study-view";
+      picker.setAttribute("role", "group");
+      picker.setAttribute("aria-label", "Case study view");
+      const [summary, fullReport] = ["Summary", "Full report"].map((text) => {
+        const button = document.createElement("button");
+        button.className = "case-study-view__marker";
+        button.type = "button";
+        const label = document.createElement("span");
+        label.className = "case-study-view__label";
+        label.textContent = text;
+        button.appendChild(label);
+        return button;
+      });
+      picker.append(summary, fullReport);
+      main.before(picker);
+
+      function setReportView(nextSections) {
+        const current = window.scrollY > 0
+          ? sections.findLast((section) => section.element.getBoundingClientRect().top <= 140)
+          : undefined;
+        sections = nextSections;
+        for (const section of allSections) {
+          const filtered = !sections.includes(section);
+          section.blocks.forEach((block) => block.classList.toggle("case-study-section--filtered", filtered));
+        }
+
+        nav.replaceChildren(navBack, ...sections.map((section) => section.link));
+        clearTimeout(sectionLabelTimeout);
+        hoveredLink = focusedLink = null;
+        updateSectionLabel();
+        summary.setAttribute("aria-pressed", String(sections === summarySections));
+        fullReport.setAttribute("aria-pressed", String(sections === allSections));
+
+        const destination = current && allSections.slice(0, allSections.indexOf(current) + 1)
+          .findLast((section) => sections.includes(section));
+        destination?.element.scrollIntoView({ behavior: "instant", block: "start" });
+        setActive((destination || sections[0]).id, false);
+      }
+
+      summary.addEventListener("click", () => {
+        if (sections !== summarySections) setReportView(summarySections);
+      });
+      fullReport.addEventListener("click", () => {
+        if (sections !== allSections) setReportView(allSections);
+      });
+      setReportView(main.dataset.defaultReportView === "full" ? allSections : summarySections);
+    }
 
     function setupMobileSectionBubble() {
       if (sections.length < 2) return;
@@ -393,7 +633,7 @@
 
         if (bubble) {
           const thumbCenterY = thumbTop + (thumbHeight / 2);
-          const clampedY = Math.min(winHeight - 28, Math.max(28, thumbCenterY));
+          const clampedY = Math.min(winHeight - 28, Math.max(68, thumbCenterY));
           bubble.style.transform = `translateY(${clampedY}px) translateY(-50%)`;
         }
       }
@@ -519,15 +759,7 @@
         if (curIdx >= 0 && curIdx < sections.length - 1) {
           const nextSec = sections[curIdx + 1];
           if (nextSec && nextSec.element) {
-            const content = nextSec.element.closest(".project-content");
-            if (content) {
-              const collapsible = content.querySelector('[id$="-content"]');
-              if (collapsible && collapsible.style.display === "none") {
-                collapsible.style.display = "";
-                const btn = content.querySelector(".section-header__action");
-                if (btn) btn.textContent = "Close";
-              }
-            }
+            openCaseStudySection(nextSec);
             const targetY = Math.max(0, nextSec.element.getBoundingClientRect().top + window.scrollY - 84);
             window.scrollTo({ top: targetY, behavior: "smooth" });
             setActive(nextSec.id, true);
@@ -641,9 +873,274 @@
     }
   }
 
+
+  function setupVideoScrollPlayback() {
+    if (!("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting) {
+            // Video scrolled back into view: resume playback
+            if (video.dataset.userPaused !== "true") {
+              const playPromise = video.play();
+              if (playPromise !== undefined) {
+                playPromise.catch(() => {
+                  video.muted = true;
+                  video.play().catch(() => {});
+                });
+              }
+            }
+          } else {
+            // Video scrolled away out of viewport: pause playing
+            if (!video.paused) {
+              video.pause();
+            }
+          }
+        });
+      },
+      {
+        threshold: 0
+      }
+    );
+
+    function initVideo(video) {
+      if (video.dataset.scrollObserverAttached) return;
+      video.dataset.scrollObserverAttached = "true";
+
+      video.addEventListener("click", () => {
+        setTimeout(() => {
+          if (video.paused) {
+            video.dataset.userPaused = "true";
+          } else {
+            delete video.dataset.userPaused;
+          }
+        }, 50);
+      });
+
+      observer.observe(video);
+    }
+
+    document.querySelectorAll("video").forEach(initVideo);
+
+    const mutObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mut) => {
+        mut.addedNodes.forEach((node) => {
+          if (node.nodeType === 1) {
+            if (node.tagName === "VIDEO") initVideo(node);
+            node.querySelectorAll?.("video")?.forEach(initVideo);
+          }
+        });
+      });
+    });
+    if (document.body) {
+      mutObserver.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  
+  function setupProjectPagination() {
+    const pageMain = document.querySelector(".project-page");
+    if (!pageMain) return;
+
+    if (document.querySelector(".case-study-up-next")) return;
+
+    const caseStudies = [
+      {
+        href: "rihub.html",
+        altHrefs: ["rihub"],
+        title: "RIHUB",
+        desc: "An ai powered loan recovery financial tool",
+        logoSrc: "images/RIHUB Logo.svg"
+      },
+      {
+        href: "rovingheights.html",
+        altHrefs: ["rovingheights"],
+        title: "Rovingheights",
+        desc: "Bookstore &amp; E-Commerce Web Experience",
+        logoSrc: "images/rovingheights-logo.svg"
+      },
+      {
+        href: "project.html",
+        altHrefs: ["project", "haystack"],
+        title: "Haystack",
+        desc: "An ai powered CRM platform",
+        logoSrc: "images/Haystack Logo.svg"
+      },
+      {
+        href: "bron-project.html",
+        altHrefs: ["bron-project", "bron.html", "bron"],
+        title: "Bron Crypto",
+        desc: "An Ethereum powered crypto platform",
+        logoSrc: "images/Bron logo.svg"
+      },
+      {
+        href: "articulate.html",
+        altHrefs: ["articulate", "articulate-project.html", "articulate-project"],
+        title: "Articulate",
+        desc: "A Private Speech Rehearsal Studio",
+        logoSrc: "images/Articulate Images/UI/Haystack Logo.svg"
+      },
+      {
+        href: "ifa.html",
+        altHrefs: ["ifa", "ifa-project.html", "ifa-project"],
+        title: "IFA ai",
+        desc: "A next-generation mobile AI assistant",
+        logoSrc: "images/ifa-logo.svg"
+      },
+      /* Sprance is temporarily hidden from the portfolio.
+      {
+        href: "sprance.html",
+        altHrefs: ["sprance", "sprance-project.html", "sprance-project"],
+        title: "Sprance",
+        desc: "A social fitness and run-tracking app.",
+        logoSrc: "images/Sprance images/UI/Haystack Logo.svg"
+      }
+      */
+    ];
+
+    const explorationStudies = [
+      {
+        href: "caterpillar.html",
+        altHrefs: ["caterpillar"],
+        title: "Caterpilllar studios",
+        desc: "Product introduction video &amp; Storyboard",
+        logoSrc: "images/Caterpilllar images/caterpillar-logo.svg"
+      },
+      {
+        href: "spendwise.html",
+        altHrefs: ["spendwise"],
+        title: "Spendwise",
+        desc: "Humanizing personal wealth &amp; credit health",
+        logoSrc: "images/Spendwise/Haystack Logo.svg"
+      },
+      {
+        href: "no-mile.html",
+        altHrefs: ["no-mile"],
+        title: "No mile",
+        desc: "Artisan Ice Cream &amp; Desserts (F&amp;B)",
+        logoSrc: "images/No Mile/Haystack Logo.svg"
+      },
+      {
+        href: "radiant-glow.html",
+        altHrefs: ["radiant-glow"],
+        title: "Radiant glow",
+        desc: "Skincare &amp; Beauty",
+        logoSrc: "images/Radiant glow/Haystack Logo.svg"
+      },
+      {
+        href: "haystack-motion.html",
+        altHrefs: ["haystack-motion"],
+        title: "Haystack",
+        desc: "Product Introduction video",
+        logoSrc: "images/Haystack Logo.svg"
+      },
+      {
+        href: "numen.html",
+        altHrefs: ["numen"],
+        title: "Numen",
+        desc: "Ambient AI interaction &amp; expressive micro-states",
+        logoSrc: "images/Numen/Haystack Logo.svg"
+      },
+      {
+        href: "openhouse-cinemas.html",
+        altHrefs: ["openhouse-cinemas"],
+        title: "Openhouse cinemas",
+        desc: "Entertainment &amp; Ticketing",
+        logoSrc: "images/Open house/Haystack Logo.svg"
+      },
+      {
+        href: "mkt.html",
+        altHrefs: ["mkt"],
+        title: "MKT",
+        desc: "Social commerce narrative illustrations",
+        logoSrc: "images/MKT/Haystack Logo.svg"
+      },
+      {
+        href: "ifa-motion.html",
+        altHrefs: ["ifa-motion"],
+        title: "IFA ai",
+        desc: "Launch teaser",
+        logoSrc: "images/ifa-logo.svg"
+      },
+      {
+        href: "baze-air.html",
+        altHrefs: ["baze-air"],
+        title: "Baze air",
+        desc: "Airline &amp; Travel Booking",
+        logoSrc: "images/Baze air/Haystack Logo.svg"
+      },
+      {
+        href: "marigo-furnitures.html",
+        altHrefs: ["marigo-furnitures"],
+        title: "Marigo furnitures",
+        desc: "Modern Living &amp; Home Decor",
+        logoSrc: "images/Marigo/Haystack Logo.svg"
+      }
+    ];
+
+    const currentPath = window.location.pathname.toLowerCase();
+    const currentFile = (currentPath.split("/").pop() || "").replace(/[?#].*$/, "");
+    const currentSlug = currentFile.replace(/\.html$/, "");
+
+    function findMatch(list) {
+      return list.findIndex(function (item) {
+        if (item.href.toLowerCase() === currentFile) return true;
+        if (item.href.toLowerCase().replace(/\.html$/, "") === currentSlug) return true;
+        if (item.altHrefs && item.altHrefs.some(function (h) {
+          return h.toLowerCase() === currentFile || h.toLowerCase() === currentSlug;
+        })) return true;
+        return false;
+      });
+    }
+
+    let activeList = caseStudies;
+    let idx = findMatch(caseStudies);
+    if (idx === -1) {
+      const expIdx = findMatch(explorationStudies);
+      if (expIdx !== -1) {
+        idx = expIdx;
+        activeList = explorationStudies;
+      }
+    }
+
+    if (idx === -1) idx = 0;
+
+    const prevIndex = (idx - 1 + activeList.length) % activeList.length;
+    const nextIndex = (idx + 1) % activeList.length;
+    const prevItem = activeList[prevIndex];
+    const nextItem = activeList[nextIndex];
+
+    const isCaseStudy = activeList === caseStudies;
+    const nextLabel = isCaseStudy ? "Read case study" : "View project";
+    const previousLabel = isCaseStudy ? "Previous case study" : "Previous project";
+    const nextProject = document.createElement("nav");
+    nextProject.className = "case-study-up-next";
+    nextProject.setAttribute("aria-label", isCaseStudy ? "Browse case studies" : "Browse exploration projects");
+    nextProject.innerHTML = `
+      <div class="case-study-up-next__inner">
+        <p class="case-study-up-next__label">Up next</p>
+        <h2 class="case-study-up-next__title">
+          <img src="${nextItem.logoSrc}" alt="" width="37" height="37" loading="lazy" />
+          ${nextItem.title}
+        </h2>
+        <p class="case-study-up-next__description">${nextItem.desc}</p>
+        <div class="case-study-up-next__links">
+          <a class="case-study-up-next__cta" href="${nextItem.href}" aria-label="${nextLabel}, ${nextItem.title}">${nextLabel}</a>
+          <a class="case-study-up-next__previous" href="${prevItem.href}" aria-label="${previousLabel}, ${prevItem.title}">${previousLabel}</a>
+        </div>
+      </div>
+    `;
+    pageMain.appendChild(nextProject);
+  }
+
   function init() {
     setupBackLink();
+    setupMobileTopbar();
     setupCaseStudyNav();
+    setupProjectPagination();
+    setupVideoScrollPlayback();
   }
 
   if (document.readyState === "loading") {

@@ -1,4 +1,4 @@
-<!doctype html>
+"<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -16,6 +16,42 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash,
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script
+      defer
+      src="https://app.clearlook.dev/s/0.4.2/w.js"
+      integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk"
+      crossorigin="anonymous"
+      data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"
+    ></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -42,7 +78,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--wide-media">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -60,7 +96,9 @@
         <div class="project-meta">
           <div class="project-meta__col">
             <span class="project-meta__label">Category</span>
-            <span class="project-meta__value">Social fitness, Run-tracking</span>
+            <span class="project-meta__value"
+              >Social fitness, Run-tracking</span
+            >
           </div>
           <div class="project-meta__col">
             <span class="project-meta__label">Year</span>
@@ -78,7 +116,10 @@
         <div class="project-text">
           <h2>Overview</h2>
           <p>
-            Sprance is a social fitness and run-tracking mobile application designed to turn running into an enjoyable, connected habit while capturing granular race telemetry, facilitating local runner discovery, and driving motivation through gamified leaderboards.
+            Sprance is a social fitness and run-tracking mobile application
+            designed to turn running into an enjoyable, connected habit while
+            capturing granular race telemetry, facilitating local runner
+            discovery, and driving motivation through gamified leaderboards.
           </p>
         </div>
       </div>
@@ -104,10 +145,12 @@
           </div>
           <div id="design-process-content">
             <p>
-              For the design process, I followed 5 critical steps. Note that the steps are non linear
+              For the design process, I followed 5 critical steps. Note that the
+              steps are non linear
             </p>
             <p class="process-flow">
-              [Empathize] &rarr; [Define Problem &amp; Goals] &rarr; [Ideate] &rarr; [Prototype] &rarr; [Test &amp; Iterate]
+              [Empathize] &rarr; [Define Problem &amp; Goals] &rarr; [Ideate]
+              &rarr; [Prototype] &rarr; [Test &amp; Iterate]
             </p>
           </div>
         </div>
@@ -127,7 +170,9 @@
           </div>
           <div id="problem-content">
             <p>
-              Running is one of the most accessible forms of exercise, but users find it hard to enjoy &amp; track important data from each race taken.
+              Running is one of the most accessible forms of exercise, but users
+              find it hard to enjoy &amp; track important data from each race
+              taken.
             </p>
           </div>
         </div>
@@ -147,7 +192,9 @@
           </div>
           <div id="goal-content">
             <p>
-              To design an intuitive, high-visibility mobile app that makes running inherently enjoyable while effortlessly capturing critical race data.
+              To design an intuitive, high-visibility mobile app that makes
+              running inherently enjoyable while effortlessly capturing critical
+              race data.
             </p>
           </div>
         </div>
@@ -167,7 +214,10 @@
           </div>
           <div id="research-content">
             <p>
-              The research phase is to understand the user's feelings, behaviors, &amp; pain points and also validate my hypothesis without bringing my own biases into it. It includes, user interviews and competitive analysis.
+              The research phase is to understand the user's feelings,
+              behaviors, &amp; pain points and also validate my hypothesis
+              without bringing my own biases into it. It includes, user
+              interviews and competitive analysis.
             </p>
           </div>
         </div>
@@ -187,7 +237,9 @@
           </div>
           <div id="competitor-content">
             <p>
-              To understand how existing platforms attempt to solve the research gap, we analyzed three companies that have tried to solve this &amp; related problems.
+              To understand how existing platforms attempt to solve the research
+              gap, we analyzed three companies that have tried to solve this
+              &amp; related problems.
             </p>
             <p>They include:</p>
             <div class="competitor-brands">
@@ -230,7 +282,9 @@
       <div class="project-content">
         <div class="project-text">
           <p>
-            Based on data from our analysis. There is a distinct gap in the market for an app that balances heavy data visualization with high-enjoyment social features.
+            Based on data from our analysis. There is a distinct gap in the
+            market for an app that balances heavy data visualization with
+            high-enjoyment social features.
           </p>
         </div>
       </div>
@@ -249,7 +303,10 @@
           </div>
           <div id="personas-content">
             <p>
-              To ensure the Sprance app addresses the full spectrum of user friction, we synthesized our research into two distinct archetypes: the hesitant newcomer and the efficiency-driven veteran.
+              To ensure the Sprance app addresses the full spectrum of user
+              friction, we synthesized our research into two distinct
+              archetypes: the hesitant newcomer and the efficiency-driven
+              veteran.
             </p>
           </div>
         </div>
@@ -283,13 +340,20 @@
           </div>
           <div id="core-features-content">
             <p>
-              To solve the gap between raw data tracking and community enjoyment, Sprance was built around four core functional pillars.
+              To solve the gap between raw data tracking and community
+              enjoyment, Sprance was built around four core functional pillars.
             </p>
             <ol>
-              <li><strong>Frictionless Mid-Run Tracking- The Glanceable UI</strong></li>
+              <li>
+                <strong
+                  >Frictionless Mid-Run Tracking- The Glanceable UI</strong
+                >
+              </li>
               <li><strong>Comprehensive Race Telemetry Hub</strong></li>
               <li><strong>Contextual Post-Race Summaries</strong></li>
-              <li><strong>Hyper-Local Social Discovery &amp; Leaderboards</strong></li>
+              <li>
+                <strong>Hyper-Local Social Discovery &amp; Leaderboards</strong>
+              </li>
             </ol>
           </div>
         </div>
@@ -309,7 +373,9 @@
           </div>
           <div id="paper-wireframes-content">
             <p>
-              To begin the design stage, I designed, brainstormed, added and removed ideas on a paper wireframe to help give a quick view of the final design, tailoring them to the core features above.
+              To begin the design stage, I designed, brainstormed, added and
+              removed ideas on a paper wireframe to help give a quick view of
+              the final design, tailoring them to the core features above.
             </p>
           </div>
         </div>
@@ -357,10 +423,12 @@
       </div>
 
       <!-- 12. The Homescreen -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>The Homescreen :</strong> This is the homescreen, it shows a quick summary the races a user has recorded, the friends and activites
+            <strong>The Homescreen :</strong> This is the homescreen, it shows a
+            quick summary the races a user has recorded, the friends and
+            activites
           </p>
         </div>
       </div>
@@ -371,10 +439,11 @@
       />
 
       <!-- 13. Starting & saving a run -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>Starting &amp; saving a run:</strong> This flow shows how a user start, record and save data from a run
+            <strong>Starting &amp; saving a run:</strong> This flow shows how a
+            user start, record and save data from a run
           </p>
         </div>
       </div>
@@ -392,10 +461,11 @@
       </div>
 
       <!-- 14. Socializing in app -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>Socializing in app:</strong> This screens shows how users socialize and meet runners
+            <strong>Socializing in app:</strong> This screens shows how users
+            socialize and meet runners
           </p>
         </div>
       </div>
@@ -406,10 +476,12 @@
       />
 
       <!-- 15. The leaderboard -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
-            <strong>The leaderboard:</strong> This gamified Leaderboard allows the app ranks users against their friends and local community based on distance covered and pace.
+            <strong>The leaderboard:</strong> This gamified Leaderboard allows
+            the app ranks users against their friends and local community based
+            on distance covered and pace.
           </p>
         </div>
       </div>
@@ -467,11 +539,17 @@
           </div>
           <div id="business-impact-content">
             <p>
-              A product that reduces friction directly improves business performance metrics.
+              A product that reduces friction directly improves business
+              performance metrics.
             </p>
             <ol>
               <li>
-                <strong>Retention Through Habit-Looping:</strong> The combination of personal data tracking (investment) and community leaderboards (variable reward) creates a highly &ldquo;sticky&rdquo; product, directly increasing Daily Active Users (DAU) and reducing app uninstalls compared to basic, isolated step-trackers.
+                <strong>Retention Through Habit-Looping:</strong> The
+                combination of personal data tracking (investment) and community
+                leaderboards (variable reward) creates a highly
+                &ldquo;sticky&rdquo; product, directly increasing Daily Active
+                Users (DAU) and reducing app uninstalls compared to basic,
+                isolated step-trackers.
               </li>
             </ol>
           </div>
@@ -500,3 +578,4 @@
     <script src="project-back.js"></script>
   </body>
 </html>
+"

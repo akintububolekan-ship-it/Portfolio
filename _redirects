@@ -1,0 +1,2 @@
+# Netlify Pretty URLs / Clean URLs
+/*.html /:splat 301

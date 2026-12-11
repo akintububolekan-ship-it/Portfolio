@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 620" width="1024" height="620" fill="none">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1024" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#EAE6DC"/>
+    </linearGradient>
+    <filter id="heroShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="24" stdDeviation="32" flood-color="#0E1B15" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#0E1B15" flood-opacity="0.05"/>
+    </filter>
+    <filter id="phoneShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#08100C" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="620" rx="12" fill="url(#heroBg)"/>
+
+  <!-- Desktop Browser Window Frame -->
+  <g transform="translate(64, 40)" filter="url(#heroShadow)">
+    <rect width="896" height="540" rx="12" fill="#FFFFFF"/>
+    <rect width="896" height="540" rx="12" stroke="#000000" stroke-opacity="0.08" stroke-width="1"/>
+
+    <!-- Browser top header -->
+    <rect width="896" height="50" rx="12" fill="#FAF9F6"/>
+    <line x1="0" y1="50" x2="896" y2="50" stroke="#ECE8E0" stroke-width="1"/>
+    
+    <circle cx="32" cy="25" r="4.5" fill="#E2DDD5"/>
+    <circle cx="48" cy="25" r="4.5" fill="#E2DDD5"/>
+    <circle cx="64" cy="25" r="4.5" fill="#E2DDD5"/>
+
+    <!-- URL Bar -->
+    <rect x="220" y="12" width="456" height="26" rx="13" fill="#F0EDE6"/>
+    <text x="360" y="29" font-family="'Geist', sans-serif" font-size="11" fill="#7A766E">rhbooks.com.ng</text>
+
+    <!-- Main Navigation Bar -->
+    <g transform="translate(40, 68)">
+      <text x="0" y="24" font-family="'Geist', sans-serif" font-size="16" font-weight="700" fill="#14362B" letter-spacing="-0.3">rovingheights</text>
+      
+      <text x="170" y="22" font-family="'Geist', sans-serif" font-size="13" font-weight="500" fill="#222222">Catalogue</text>
+      <text x="260" y="22" font-family="'Geist', sans-serif" font-size="13" font-weight="500" fill="#666666">New Arrivals</text>
+      <text x="365" y="22" font-family="'Geist', sans-serif" font-size="13" font-weight="500" fill="#666666">African Voices</text>
+      <text x="480" y="22" font-family="'Geist', sans-serif" font-size="13" font-weight="500" fill="#666666">Stationery &amp; Gifts</text>
+
+      <!-- Cart pill -->
+      <rect x="716" y="4" width="100" height="34" rx="17" fill="#15362C"/>
+      <text x="736" y="25" font-family="'Geist', sans-serif" font-size="12" font-weight="500" fill="#FFFFFF">Cart (3) ₦24,500</text>
+    </g>
+
+    <!-- Hero Content -->
+    <g transform="translate(40, 130)">
+      <rect width="816" height="190" rx="10" fill="#143428"/>
+      
+      <!-- Editorial styling & typography -->
+      <text x="50" y="55" font-family="'Georgia', serif" font-size="30" font-weight="600" fill="#FDFBF7">Rediscover the Joy of Reading.</text>
+      <text x="50" y="92" font-family="'Geist', sans-serif" font-size="13.5" fill="#C5DDD0" width="460">
+        Curating Africa's largest library of contemporary African literature, international bestsellers,
+      </text>
+      <text x="50" y="112" font-family="'Geist', sans-serif" font-size="13.5" fill="#C5DDD0">
+        and educational masterpieces with same-day nationwide delivery.
+      </text>
+
+      <!-- Search Bar -->
+      <rect x="50" y="132" width="360" height="38" rx="8" fill="#FFFFFF"/>
+      <text x="70" y="156" font-family="'Geist', sans-serif" font-size="12" fill="#888888">Search by author, title, genre or ISBN...</text>
+      <rect x="330" y="136" width="74" height="30" rx="6" fill="#1B4233"/>
+      <text x="352" y="155" font-family="'Geist', sans-serif" font-size="11.5" font-weight="500" fill="#FFFFFF">Find</text>
+
+      <!-- Quick stats badges -->
+      <g transform="translate(560, 42)">
+        <rect width="210" height="106" rx="8" fill="#1F4738" stroke="#2B5947" stroke-width="1"/>
+        <text x="24" y="38" font-family="'Geist', sans-serif" font-size="24" font-weight="700" fill="#FAF5ED">50K+</text>
+        <text x="24" y="56" font-family="'Geist', sans-serif" font-size="11" fill="#A8CEBC">Active Catalog Titles</text>
+        <line x1="24" y1="68" x2="186" y2="68" stroke="#2D604C" stroke-width="1"/>
+        <text x="24" y="88" font-family="'Geist', sans-serif" font-size="11" fill="#8BE0B7">&#10003; 35% Faster Checkout Velocity</text>
+      </g>
+    </g>
+
+    <!-- Book Grid Preview -->
+    <g transform="translate(40, 345)">
+      <text x="0" y="16" font-family="'Geist', sans-serif" font-size="14" font-weight="600" fill="#111111">Bestsellers This Week</text>
+      <text x="750" y="16" font-family="'Geist', sans-serif" font-size="12" font-weight="500" fill="#184233">Browse All →</text>
+
+      <!-- 4 Books Row -->
+      <g transform="translate(0, 32)">
+        <!-- Book 1 -->
+        <rect x="0" y="0" width="186" height="100" rx="6" fill="#FAF7F2" stroke="#ECE6DC" stroke-width="1"/>
+        <rect x="12" y="12" width="56" height="76" rx="4" fill="#3D291D"/>
+        <text x="80" y="32" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#111111">Half of a Yellow Sun</text>
+        <text x="80" y="48" font-family="'Geist', sans-serif" font-size="10.5" fill="#777777">Chimamanda Ngozi Adichie</text>
+        <text x="80" y="76" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#15362C">₦9,500</text>
+
+        <!-- Book 2 -->
+        <rect x="210" y="0" width="186" height="100" rx="6" fill="#FAF7F2" stroke="#ECE6DC" stroke-width="1"/>
+        <rect x="222" y="12" width="56" height="76" rx="4" fill="#1A344C"/>
+        <text x="290" y="32" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#111111">Open Water</text>
+        <text x="290" y="48" font-family="'Geist', sans-serif" font-size="10.5" fill="#777777">Caleb Azumah Nelson</text>
+        <text x="290" y="76" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#15362C">₦8,200</text>
+
+        <!-- Book 3 -->
+        <rect x="420" y="0" width="186" height="100" rx="6" fill="#FAF7F2" stroke="#ECE6DC" stroke-width="1"/>
+        <rect x="432" y="12" width="56" height="76" rx="4" fill="#5A2429"/>
+        <text x="500" y="32" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#111111">Stay With Me</text>
+        <text x="500" y="48" font-family="'Geist', sans-serif" font-size="10.5" fill="#777777">Ayobami Adebayo</text>
+        <text x="500" y="76" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#15362C">₦7,800</text>
+
+        <!-- Book 4 -->
+        <rect x="630" y="0" width="186" height="100" rx="6" fill="#FAF7F2" stroke="#ECE6DC" stroke-width="1"/>
+        <rect x="642" y="12" width="56" height="76" rx="4" fill="#1E3C32"/>
+        <text x="710" y="32" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#111111">Tomorrow I Become</text>
+        <text x="710" y="48" font-family="'Geist', sans-serif" font-size="10.5" fill="#777777">Aiwanose Odafen</text>
+        <text x="710" y="76" font-family="'Geist', sans-serif" font-size="12" font-weight="600" fill="#15362C">₦8,500</text>
+      </g>
+    </g>
+  </g>
+</svg>

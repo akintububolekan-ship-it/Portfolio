@@ -18,52 +18,36 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      .numen-media-stack {
-        display: flex;
-        flex-direction: column;
-        gap: 0px;
-        align-items: center;
-        max-width: 640px;
-        margin: 0 auto 120px;
-        padding: 0;
-        box-sizing: border-box;
-        width: 100%;
-      }
-      .numen-media-stack video {
-        display: block;
-        width: 100%;
-        max-width: 640px;
-        aspect-ratio: 640 / 573.15;
-        object-fit: contain;
-        margin: 0;
-        padding: 0;
-        border: none;
-        outline: none;
-        border-radius: 0;
-        background-color: #000000;
-        box-sizing: border-box;
-      }
-      .numen-media-stack img {
-        display: block;
-        width: 100%;
-        max-width: 640px;
-        height: auto;
-        aspect-ratio: 640 / 515;
-        margin: 0;
-        padding: 0;
-        border: none;
-        outline: none;
-        border-radius: 0;
-        background-color: #000000;
-        box-sizing: border-box;
-      }
-      @media (max-width: 768px) {
-        .numen-media-stack {
-          padding: 0;
-        }
-      }
-    </style>
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -90,7 +74,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--exploration">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -145,13 +129,8 @@
           preload="auto"
           class="project-image project-image--hero"
           style="
-            width: 100%;
-            max-width: 640px;
             aspect-ratio: 640 / 573.15;
             object-fit: contain;
-            padding: 0;
-            margin: 0 auto 120px;
-            display: block;
             border-radius: 0;
             background-color: #000000;
           "

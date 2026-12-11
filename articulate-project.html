@@ -16,6 +16,36 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+      <script>
+      (function () {
+        try {
+          if (
+            window.history &&
+            window.history.replaceState &&
+            window.location.protocol.startsWith("http")
+          ) {
+            var p = window.location.pathname;
+            if (p.endsWith(".html")) {
+              var clean = p.slice(0, -5);
+              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
+              window.history.replaceState(
+                null,
+                "",
+                clean + window.location.search + window.location.hash
+              );
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
+      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="clearlook-sentry.js"></script>
+    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -42,7 +72,7 @@
       </div>
     </header>
 
-    <main class="project-page">
+    <main class="project-page project-page--wide-media">
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -342,7 +372,7 @@
       </div>
 
       <!-- The Learning Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>The Learning Page :</strong> The learning page is where users learn to speak, it shows immediate pacing and volume cues, filler-word frequency, speech velocity (WPM), and vocabulary diversity.
@@ -358,7 +388,7 @@
       </div>
 
       <!-- Personas Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>Personas page :</strong> The personas page shows users different personas to help them make their speech better
@@ -374,7 +404,7 @@
       </div>
 
       <!-- Streaks & Rewards Page -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>Streaks &amp; Rewards Page :</strong> The integration screens show all added integrations, their states, and what they do. It also shows the way the permitted integrations can be added
@@ -390,7 +420,7 @@
       </div>
 
       <!-- How to Start a Session -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>How to start a session :</strong> The personas page shows users different personas to help them make their speech better
@@ -441,7 +471,7 @@
       </div>
 
       <!-- Other Screens -->
-      <div class="project-content">
+      <div class="project-content project-content--screen-caption">
         <div class="project-text project-text--has-image">
           <p>
             <strong>Other screens :</strong> The integration screens show all added integrations, their states, and what they do. It also shows the way the permitted integrations can be added
