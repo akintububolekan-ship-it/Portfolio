@@ -16,36 +16,26 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-      <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash
-              );
-            }
-          }
-        } catch (e) {}
-      })();
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
     </script>
-    <script
-      defer
-      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
-      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
-      crossorigin="anonymous"
-    ></script>
-    <script defer src="clearlook-sentry.js"></script>
-    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+      window.si =
+        window.si ||
+        function () {
+          (window.siq = window.siq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -108,7 +98,9 @@
         <div class="project-text">
           <h2>Overview</h2>
           <p>
-            Haystack is an ai powered customer service management tool that helps large and medium scale businesses optimize customer service issues through chats and calls.
+            Haystack is an ai powered customer service management tool that
+            helps large and medium scale businesses optimize customer service
+            issues through chats and calls.
           </p>
         </div>
       </div>
@@ -127,14 +119,18 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Design Process</h2>
-            <button class="section-header__action" onclick="toggleSection('design-process-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('design-process-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="design-process-content">
-            <p>
-              For the design process, I followed 4 critical steps.
-            </p>
+            <p>For the design process, I followed 4 critical steps.</p>
             <p class="process-flow">
-              [Baseline Problem] &rarr; [Targeted Research] &rarr; [Refine Problem &amp; Goals] &rarr; [Design &amp; Test]
+              [Baseline Problem] &rarr; [Targeted Research] &rarr; [Refine
+              Problem &amp; Goals] &rarr; [Design &amp; Test]
             </p>
           </div>
         </div>
@@ -145,11 +141,19 @@
         <div class="project-text">
           <div class="section-header">
             <h2>The Problem</h2>
-            <button class="section-header__action" onclick="toggleSection('problem-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('problem-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="problem-content">
             <p>
-              As medium and large companies scale, their customer service quality heavily reduces, because high volumes of routine queries overwhelm human agents, leaving customers waiting days for simple resolutions, leading to increased customer complaints.
+              As medium and large companies scale, their customer service
+              quality heavily reduces, because high volumes of routine queries
+              overwhelm human agents, leaving customers waiting days for simple
+              resolutions, leading to increased customer complaints.
             </p>
           </div>
         </div>
@@ -160,14 +164,18 @@
         <div class="project-text">
           <div class="section-header">
             <h2>The Project Goal</h2>
-            <button class="section-header__action" onclick="toggleSection('goal-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('goal-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="goal-content">
+            <p>The goal is very simple.</p>
             <p>
-              The goal is very simple.
-            </p>
-            <p>
-              Automate Resolution: Design &amp; Deploy an autonomous AI agent to handle routine complaints and eliminate massive ticket backlogs.
+              Automate Resolution: Design &amp; Deploy an autonomous AI agent to
+              handle routine complaints and eliminate massive ticket backlogs.
             </p>
           </div>
         </div>
@@ -178,14 +186,25 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Research</h2>
-            <button class="section-header__action" onclick="toggleSection('research-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('research-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="research-content">
             <p>
-              To ensure our design decisions were grounded in real-world data rather than assumptions, we did a comprehensive research phase. Our focus was to gather actionable data directly from the people experiencing the problem daily.
+              To ensure our design decisions were grounded in real-world data
+              rather than assumptions, we did a comprehensive research phase.
+              Our focus was to gather actionable data directly from the people
+              experiencing the problem daily.
             </p>
             <p>
-              The following section outlines our systematic approach: defining clear Research Objectives, detailing our data-gathering Methodology, and synthesizing our findings into the core Insights that drove the final design.
+              The following section outlines our systematic approach: defining
+              clear Research Objectives, detailing our data-gathering
+              Methodology, and synthesizing our findings into the core Insights
+              that drove the final design.
             </p>
           </div>
         </div>
@@ -196,18 +215,29 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Research Objectives</h2>
-            <button class="section-header__action" onclick="toggleSection('objectives-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('objectives-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="objectives-content">
             <p>
-              Before designing, we needed to uncover why medium and large enterprises suffer from severe customer support backlogs and high agent burnout. We were driven by two primary goals:
+              Before designing, we needed to uncover why medium and large
+              enterprises suffer from severe customer support backlogs and high
+              agent burnout. We were driven by two primary goals:
             </p>
             <ol>
               <li>
-                Determine the root causes of slow response times. We needed to map where data gets trapped internally and why agents struggle to get information to the customer quickly.
+                Determine the root causes of slow response times. We needed to
+                map where data gets trapped internally and why agents struggle
+                to get information to the customer quickly.
               </li>
               <li>
-                Map Agent Bottlenecks: Uncover the workflow inefficiencies, missing data points, or repetitive tasks that cause the longest delays in an agent's day.
+                Map Agent Bottlenecks: Uncover the workflow inefficiencies,
+                missing data points, or repetitive tasks that cause the longest
+                delays in an agent's day.
               </li>
             </ol>
           </div>
@@ -219,11 +249,18 @@
         <div class="project-text">
           <div class="section-header">
             <h2>User Personas</h2>
-            <button class="section-header__action" onclick="toggleSection('personas-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('personas-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="personas-content">
             <p>
-              To ensure the platform addresses both the operational strains on agents and the frustrations of end-users, we synthesized our findings into two key personas:
+              To ensure the platform addresses both the operational strains on
+              agents and the frustrations of end-users, we synthesized our
+              findings into two key personas:
             </p>
           </div>
         </div>
@@ -248,11 +285,20 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Competitor's Analysis</h2>
-            <button class="section-header__action" onclick="toggleSection('competitor-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('competitor-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="competitor-content">
             <p>
-              To understand how existing customer service platforms handle automation and scaling friction, we analyzed the dominant archetypes in the support software market. Our focus was to identify why existing tools fail to solve high ticket backlogs without destroying user trust.
+              To understand how existing customer service platforms handle
+              automation and scaling friction, we analyzed the dominant
+              archetypes in the support software market. Our focus was to
+              identify why existing tools fail to solve high ticket backlogs
+              without destroying user trust.
             </p>
           </div>
         </div>
@@ -268,13 +314,28 @@
       <div class="project-content">
         <div class="project-text project-text--compact">
           <p>
-            Our competitor analysis exposed a clear flaw in the current market. Incumbents like Zendesk and Salesforce provide heavy infrastructure and broad integration ecosystems, but their AI implementations feel bolted-on. They rely on rigid decision-tree bots that deflect tickets by tossing static help center links at users. When frustration inevitably peaks and a human must step in, the handoff is blind — no context or chat history transfers over.
+            Our competitor analysis exposed a clear flaw in the current market.
+            Incumbents like Zendesk and Salesforce provide heavy infrastructure
+            and broad integration ecosystems, but their AI implementations feel
+            bolted-on. They rely on rigid decision-tree bots that deflect
+            tickets by tossing static help center links at users. When
+            frustration inevitably peaks and a human must step in, the handoff
+            is blind — no context or chat history transfers over.
           </p>
           <p>
-            Tools like Intercom do a better job with modern conversational UI, but they lack autonomous execution. They cannot execute deep operational actions on external databases (e.g. independently processing a refund or updating an ERP order).
+            Tools like Intercom do a better job with modern conversational UI,
+            but they lack autonomous execution. They cannot execute deep
+            operational actions on external databases (e.g. independently
+            processing a refund or updating an ERP order).
           </p>
           <p>
-            This leaves a massive product gap. Haystack captures this opportunity by combining autonomous execution with deep context-preserving handoffs. Instead of a glorified FAQ bot, Haystack is built from the ground up as a native AI teammate that understands sentiment, fetches data across isolated systems, and hands off complex edge cases to humans without losing a single line of context.
+            This leaves a massive product gap. Haystack captures this
+            opportunity by combining autonomous execution with deep
+            context-preserving handoffs. Instead of a glorified FAQ bot,
+            Haystack is built from the ground up as a native AI teammate that
+            understands sentiment, fetches data across isolated systems, and
+            hands off complex edge cases to humans without losing a single line
+            of context.
           </p>
         </div>
       </div>
@@ -284,21 +345,37 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Research Insights</h2>
-            <button class="section-header__action" onclick="toggleSection('insights-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('insights-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="insights-content">
             <p>
-              Our user interviews and observations revealed that the problem wasn't just a lack of human staff. Some companies attempted to use automated tools to solve their backlogs but the execution has just made customers more furious.
+              Our user interviews and observations revealed that the problem
+              wasn't just a lack of human staff. Some companies attempted to use
+              automated tools to solve their backlogs but the execution has just
+              made customers more furious.
             </p>
             <ol>
               <li>
-                Customers are highly frustrated by automated bots that provide generic FAQ links instead of specific answers.
+                Customers are highly frustrated by automated bots that provide
+                generic FAQ links instead of specific answers.
               </li>
               <li>
-                Blind Handoffs Escalate User Anger: One of the biggest friction point occurs during a human transfer. Customers get furious when forced to re-explain their entire issue from scratch. Conversely, human agents feel set up for failure when an escalated ticket drops into their queue completely blank, without any of the preceding chat history.
+                Blind Handoffs Escalate User Anger: One of the biggest friction
+                point occurs during a human transfer. Customers get furious when
+                forced to re-explain their entire issue from scratch.
+                Conversely, human agents feel set up for failure when an
+                escalated ticket drops into their queue completely blank,
+                without any of the preceding chat history.
               </li>
               <li>
-                Data Spread Across Software: Customer information is mostly spread across multiple software, increasing the time it takes to resolve one customer complaint.
+                Data Spread Across Software: Customer information is mostly
+                spread across multiple software, increasing the time it takes to
+                resolve one customer complaint.
               </li>
             </ol>
           </div>
@@ -310,21 +387,31 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Solution</h2>
-            <button class="section-header__action" onclick="toggleSection('solution-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('solution-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="solution-content">
             <p>
-              I tailored the solution with data from the insights and what i learnt from the research:
+              I tailored the solution with data from the insights and what i
+              learnt from the research:
             </p>
             <ol>
               <li>
-                Create &amp; Design an ai powered CRM tool that integrates with other software allowing it independently resolve customer queries.
+                Create &amp; Design an ai powered CRM tool that integrates with
+                other software allowing it independently resolve customer
+                queries.
               </li>
               <li>
-                Design a screen that summarizes the customer complaint and escalates when sentiment threshold is crossed.
+                Design a screen that summarizes the customer complaint and
+                escalates when sentiment threshold is crossed.
               </li>
               <li>
-                Design an interface that shows all the data on a customer across multiple software on one screen.
+                Design an interface that shows all the data on a customer across
+                multiple software on one screen.
               </li>
             </ol>
           </div>
@@ -336,7 +423,10 @@
         <div class="project-text">
           <h2>Paper Wireframes</h2>
           <p>
-            To begin the design stage, I designed the solutions above into a paper wireframe to help give a quick view of what the final design will look like, brainstormed, added and removed ideas, tailoring them to the Solutions above.
+            To begin the design stage, I designed the solutions above into a
+            paper wireframe to help give a quick view of what the final design
+            will look like, brainstormed, added and removed ideas, tailoring
+            them to the Solutions above.
           </p>
         </div>
       </div>
@@ -352,16 +442,17 @@
       <div class="project-content">
         <div class="project-text">
           <h2>The Final Design</h2>
-          <p>
-            I converted the completed paper wireframes to the HIFI screens.
-          </p>
+          <p>I converted the completed paper wireframes to the HIFI screens.</p>
         </div>
       </div>
 
       <!-- Group 1: The Dashboard -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>The Dashboard :</strong> The dashboard here shows a quick overview of the workload, helping the user navigate the workload distribution between the ai agents and human agents, and intelligence to see the customers reaction to responses.
+          <strong>The Dashboard :</strong> The dashboard here shows a quick
+          overview of the workload, helping the user navigate the workload
+          distribution between the ai agents and human agents, and intelligence
+          to see the customers reaction to responses.
         </p>
         <img
           src="images/UI/Dashboard.svg"
@@ -373,7 +464,10 @@
       <!-- Group 2: Omni-channel Inbox -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>Omni-channel Inbox :</strong> This is the omni-channel inbox, it helps human agents quickly pull out information on a customer query. It is powered with ai so it is interactive and faster than the day to regular omni-channel softwares.
+          <strong>Omni-channel Inbox :</strong> This is the omni-channel inbox,
+          it helps human agents quickly pull out information on a customer
+          query. It is powered with ai so it is interactive and faster than the
+          day to regular omni-channel softwares.
         </p>
         <img
           src="images/UI/Other screens 3.svg"
@@ -395,7 +489,11 @@
       <!-- Group 3: Chat & Call management -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>Chat &amp; Call management :</strong> The Chat and call managements screens shows real time insights on chats and call performance for the day by the ai agents. It shows all chats, avg response time, and escalated complaints that needs attention for easy access, etc.
+          <strong>Chat &amp; Call management :</strong> The Chat and call
+          managements screens shows real time insights on chats and call
+          performance for the day by the ai agents. It shows all chats, avg
+          response time, and escalated complaints that needs attention for easy
+          access, etc.
         </p>
         <img
           src="images/UI/Chat management.svg"
@@ -412,7 +510,10 @@
       <!-- Group 4: Messaging screen -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>Messaging screen :</strong> The all chats screen shows all the chat channels. It shows an ai agent engaging a customer. The ai agent using it's integrations system to check the erp system for the price and availability of the requested item, and the payment directory.
+          <strong>Messaging screen :</strong> The all chats screen shows all the
+          chat channels. It shows an ai agent engaging a customer. The ai agent
+          using it's integrations system to check the erp system for the price
+          and availability of the requested item, and the payment directory.
         </p>
         <img
           src="images/UI/Messaging screen.svg"
@@ -424,7 +525,10 @@
       <!-- Group 5: Integrations screen -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>Integrations screen :</strong> The integration page is where other workflow software containing customer information are integrated. A tree view of the integration screen below shows an ai agent (Sam) fetching data from the erp.
+          <strong>Integrations screen :</strong> The integration page is where
+          other workflow software containing customer information are
+          integrated. A tree view of the integration screen below shows an ai
+          agent (Sam) fetching data from the erp.
         </p>
         <img
           src="images/UI/Integrations screen.svg"
@@ -441,7 +545,8 @@
       <!-- Group 6: Some other screens -->
       <div class="project-mockups">
         <p class="project-mockup-label">
-          <strong>Some other screens :</strong> The help center, Settings etc etc.
+          <strong>Some other screens :</strong> The help center, Settings etc
+          etc.
         </p>
         <img
           src="images/UI/Other screens 1.svg"
@@ -492,7 +597,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Impacts</h2>
-            <button class="section-header__action" onclick="toggleSection('impacts-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('impacts-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="impacts-content">
             <ol>
@@ -509,12 +619,24 @@
         <div class="project-text">
           <div class="section-header">
             <h2>What i learnt</h2>
-            <button class="section-header__action" onclick="toggleSection('what-i-learnt-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('what-i-learnt-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="what-i-learnt-content">
             <ol>
-              <li>Customers get offended at ai electronic voices, the wait, latency issues etc</li>
-              <li>Customers don’t have a problem with being responded with ai, they hate spending too much time trying to resolve basic issues or agents not having enough information.</li>
+              <li>
+                Customers get offended at ai electronic voices, the wait,
+                latency issues etc
+              </li>
+              <li>
+                Customers don’t have a problem with being responded with ai,
+                they hate spending too much time trying to resolve basic issues
+                or agents not having enough information.
+              </li>
             </ol>
           </div>
         </div>
@@ -525,11 +647,20 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Iterations</h2>
-            <button class="section-header__action" onclick="toggleSection('iterations-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('iterations-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="iterations-content">
             <p>
-              To make the calls feature better, I decided to tried out Misolabs.ai. They’ve been able to eliminate this problem. It has faster reaction time solving the wait and latency issues and easy voice cloning, Saving us the hassle of electronic voices customers don’t like.
+              To make the calls feature better, I decided to tried out
+              Misolabs.ai. They’ve been able to eliminate this problem. It has
+              faster reaction time solving the wait and latency issues and easy
+              voice cloning, Saving us the hassle of electronic voices customers
+              don’t like.
             </p>
           </div>
         </div>
@@ -541,7 +672,6 @@
         alt="Iterations - Misolabs.ai Voice Latency &amp; Cloning"
         class="project-image"
       />
-
     </main>
 
     <footer class="footer" id="footer">
@@ -553,17 +683,17 @@
       function toggleSection(id, btn) {
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.style.display === 'none') {
-          el.style.display = '';
-          btn.textContent = 'Close';
+        if (el.style.display === "none") {
+          el.style.display = "";
+          btn.textContent = "Close";
         } else {
-          el.style.display = 'none';
-          btn.textContent = 'View';
+          el.style.display = "none";
+          btn.textContent = "View";
         }
       }
       // Ensure overview hero video plays seamlessly
-      const heroVideo = document.querySelector('.project-image--hero');
-      if (heroVideo && heroVideo.tagName === 'VIDEO') {
+      const heroVideo = document.querySelector(".project-image--hero");
+      if (heroVideo && heroVideo.tagName === "VIDEO") {
         const playPromise = heroVideo.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
@@ -572,12 +702,16 @@
             heroVideo.play();
             const enableSound = () => {
               heroVideo.muted = false;
-              ['click', 'touchstart', 'keydown'].forEach(evt => window.removeEventListener(evt, enableSound));
+              ["click", "touchstart", "keydown"].forEach((evt) =>
+                window.removeEventListener(evt, enableSound),
+              );
             };
-            ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, enableSound, { once: true }));
+            ["click", "touchstart", "keydown"].forEach((evt) =>
+              window.addEventListener(evt, enableSound, { once: true }),
+            );
           });
         }
-        heroVideo.addEventListener('click', () => {
+        heroVideo.addEventListener("click", () => {
           if (heroVideo.muted) {
             heroVideo.muted = false;
           } else if (heroVideo.paused) {

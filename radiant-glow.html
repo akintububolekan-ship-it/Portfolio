@@ -18,36 +18,26 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-      <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash
-              );
-            }
-          }
-        } catch (e) {}
-      })();
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
     </script>
-    <script
-      defer
-      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
-      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
-      crossorigin="anonymous"
-    ></script>
-    <script defer src="clearlook-sentry.js"></script>
-    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+      window.si =
+        window.si ||
+        function () {
+          (window.siq = window.siq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -85,9 +75,7 @@
           />
         </div>
 
-        <h1 class="project-title">
-          Radiant Glow | Skincare &amp; Beauty
-        </h1>
+        <h1 class="project-title">Radiant Glow | Skincare &amp; Beauty</h1>
 
         <div class="project-meta">
           <div class="project-meta__col">
@@ -110,8 +98,8 @@
         <div class="project-text project-text--has-image">
           <h2>Design strategy</h2>
           <p>
-            High-energy editorial layout using vibrant purples, soft pinks, and macro
-            product photography.
+            High-energy editorial layout using vibrant purples, soft pinks, and
+            macro product photography.
           </p>
         </div>
       </div>
@@ -131,14 +119,15 @@
           <h2>Templates designed</h2>
           <ul>
             <li>
-              <strong>Welcome &amp; Brand Discovery:</strong> Hero visual with brand
-              ethos, followed by product detail modules highlighting formulas (e.g.,
-              Retinol power).
+              <strong>Welcome &amp; Brand Discovery:</strong> Hero visual with
+              brand ethos, followed by product detail modules highlighting
+              formulas (e.g., Retinol power).
             </li>
             <li>
-              <strong>Abandoned Cart &amp; Upsell Flow:</strong> Bold header alerting
-              users to their cart, paired with a curated 4-item grid of complementary
-              products ("Similar items") with instant "Add to cart" buttons.
+              <strong>Abandoned Cart &amp; Upsell Flow:</strong> Bold header
+              alerting users to their cart, paired with a curated 4-item grid of
+              complementary products ("Similar items") with instant "Add to
+              cart" buttons.
             </li>
           </ul>
         </div>
@@ -163,7 +152,15 @@
       <div id="final-design-content">
         <div class="project-content">
           <div class="project-text project-text--has-image">
-            <p>Here’s the final design, <a href="https://www.figma.com/design/KAZU6RQlogvZ9Z6iYBjUVz/Untitled?node-id=0-1&p=f&t=nnUQJIsIZ4lNJpe5-0" target="_blank" rel="noopener noreferrer">click to view in figma</a></p>
+            <p>
+              Here’s the final design,
+              <a
+                href="https://www.figma.com/design/KAZU6RQlogvZ9Z6iYBjUVz/Untitled?node-id=0-1&p=f&t=nnUQJIsIZ4lNJpe5-0"
+                target="_blank"
+                rel="noopener noreferrer"
+                >click to view in figma</a
+              >
+            </p>
           </div>
         </div>
 

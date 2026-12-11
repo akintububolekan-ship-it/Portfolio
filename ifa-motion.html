@@ -119,36 +119,26 @@
         }
       }
     </style>
-      <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash
-              );
-            }
-          }
-        } catch (e) {}
-      })();
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
     </script>
-    <script
-      defer
-      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
-      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
-      crossorigin="anonymous"
-    ></script>
-    <script defer src="clearlook-sentry.js"></script>
-    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+      window.si =
+        window.si ||
+        function () {
+          (window.siq = window.siq || []).push(arguments);
+        };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -176,7 +166,6 @@
     </header>
 
     <main class="project-page project-page--exploration">
-
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -211,11 +200,10 @@
       <div class="project-content">
         <div class="project-text">
           <h2>Overview</h2>
+          <p>A product announcement video or promotional teaser for IFA ai.</p>
           <p>
-            A product announcement video or promotional teaser for IFA ai.
-          </p>
-          <p>
-            IFA ai is a multi-modal, conversational AI assistant and companion app featuring customizable personas and dynamic voice interaction.
+            IFA ai is a multi-modal, conversational AI assistant and companion
+            app featuring customizable personas and dynamic voice interaction.
           </p>
         </div>
       </div>
@@ -228,7 +216,7 @@
           loop
           playsinline
           class="project-image project-image--hero"
-          style="object-fit: cover;"
+          style="object-fit: cover"
         ></video>
       </div>
 
@@ -263,7 +251,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Story Board</h2>
-            <button class="section-header__action" onclick="toggleSection('storyboard-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('storyboard-content', this)"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
@@ -272,7 +265,8 @@
         <div class="project-content">
           <div class="project-text project-text--has-image">
             <p>
-              I created a Frame breakdown detailing rhythm, UI interactions, and visual progression.
+              I created a Frame breakdown detailing rhythm, UI interactions, and
+              visual progression.
             </p>
           </div>
         </div>
@@ -288,7 +282,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Detailing</h2>
-            <button class="section-header__action" onclick="toggleSection('detailing-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('detailing-content', this)"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
@@ -296,9 +295,7 @@
       <div id="detailing-content">
         <div class="project-content">
           <div class="project-text project-text--has-image">
-            <p>
-              Here are video and ui shorts detailing the video
-            </p>
+            <p>Here are video and ui shorts detailing the video</p>
           </div>
         </div>
 
@@ -453,7 +450,6 @@
           </div>
         </div>
       </div>
-
     </main>
 
     <footer class="footer" id="footer">
@@ -465,17 +461,17 @@
       function toggleSection(id, btn) {
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.style.display === 'none') {
-          el.style.display = '';
-          btn.textContent = 'Close';
+        if (el.style.display === "none") {
+          el.style.display = "";
+          btn.textContent = "Close";
         } else {
-          el.style.display = 'none';
-          btn.textContent = 'View';
+          el.style.display = "none";
+          btn.textContent = "View";
         }
       }
 
       // Ensure overview hero video plays with sound
-      const heroVideo = document.querySelector('.project-image--hero');
+      const heroVideo = document.querySelector(".project-image--hero");
       if (heroVideo) {
         heroVideo.muted = false;
         const playPromise = heroVideo.play();
@@ -486,12 +482,16 @@
             heroVideo.play();
             const enableSound = () => {
               heroVideo.muted = false;
-              ['click', 'touchstart', 'keydown'].forEach(evt => window.removeEventListener(evt, enableSound));
+              ["click", "touchstart", "keydown"].forEach((evt) =>
+                window.removeEventListener(evt, enableSound),
+              );
             };
-            ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, enableSound));
+            ["click", "touchstart", "keydown"].forEach((evt) =>
+              window.addEventListener(evt, enableSound),
+            );
           });
         }
-        heroVideo.addEventListener('click', () => {
+        heroVideo.addEventListener("click", () => {
           if (heroVideo.muted) {
             heroVideo.muted = false;
           } else if (heroVideo.paused) {
@@ -503,20 +503,25 @@
       }
 
       // Ensure detailing videos autoplay reliably in viewport
-      const detailingVideos = document.querySelectorAll('.detailing-section video');
-      if (detailingVideos.length > 0 && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const v = entry.target;
-            if (entry.isIntersecting) {
-              v.muted = true;
-              const p = v.play();
-              if (p !== undefined) p.catch(() => {});
-            } else {
-              v.pause();
-            }
-          });
-        }, { rootMargin: '200px 0px', threshold: 0.05 });
+      const detailingVideos = document.querySelectorAll(
+        ".detailing-section video",
+      );
+      if (detailingVideos.length > 0 && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const v = entry.target;
+              if (entry.isIntersecting) {
+                v.muted = true;
+                const p = v.play();
+                if (p !== undefined) p.catch(() => {});
+              } else {
+                v.pause();
+              }
+            });
+          },
+          { rootMargin: "200px 0px", threshold: 0.05 },
+        );
 
         detailingVideos.forEach((v) => {
           v.muted = true;

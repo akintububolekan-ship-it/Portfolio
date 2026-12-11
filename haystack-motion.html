@@ -16,36 +16,6 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-      <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash
-              );
-            }
-          }
-        } catch (e) {}
-      })();
-    </script>
-    <script
-      defer
-      src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
-      integrity="sha384-Eo7fbontPhjMGXYtNMmwHAR72pLEdbLKsAwvNwoiH32QbAEBuSUr3eIAsgvlPGYO"
-      crossorigin="anonymous"
-    ></script>
-    <script defer src="clearlook-sentry.js"></script>
-    <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
     <!-- Header / Navigation back -->
@@ -73,8 +43,6 @@
     </header>
 
     <main class="project-page project-page--exploration">
-
-      
       <!-- Top section: Logo + Title + Meta -->
       <div class="project-content">
         <div class="project-top">
@@ -113,7 +81,10 @@
             A product announcement video or promotional teaser for Haystack.
           </p>
           <p>
-            Haystack is An AI-powered Customer Relationship Management (CRM) platform. Automating and unifying fragmented customer communications including live calls, incoming messages, and third-party software integrations into a centralized management dashboard.
+            Haystack is An AI-powered Customer Relationship Management (CRM)
+            platform. Automating and unifying fragmented customer communications
+            including live calls, incoming messages, and third-party software
+            integrations into a centralized management dashboard.
           </p>
         </div>
       </div>
@@ -144,7 +115,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Credits</h2>
-            <button class="section-header__action" onclick="toggleSection('credits-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('credits-content', this)"
+            >
+              Close
+            </button>
           </div>
           <div id="credits-content">
             <p>
@@ -163,7 +139,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Story Board</h2>
-            <button class="section-header__action" onclick="toggleSection('storyboard-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('storyboard-content', this)"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
@@ -172,7 +153,8 @@
         <div class="project-content">
           <div class="project-text project-text--has-image">
             <p>
-              I created a Frame breakdown detailing rhythm, UI interactions, and visual progression.
+              I created a Frame breakdown detailing rhythm, UI interactions, and
+              visual progression.
             </p>
           </div>
         </div>
@@ -188,7 +170,12 @@
         <div class="project-text">
           <div class="section-header">
             <h2>Detailing</h2>
-            <button class="section-header__action" onclick="toggleSection('detailing-content', this)">Close</button>
+            <button
+              class="section-header__action"
+              onclick="toggleSection('detailing-content', this)"
+            >
+              Close
+            </button>
           </div>
         </div>
       </div>
@@ -196,12 +183,13 @@
       <div id="detailing-content">
         <div class="project-content">
           <div class="project-text project-text--has-image">
-            <p>
-              Here are video and ui shorts detailing the video
-            </p>
+            <p>Here are video and ui shorts detailing the video</p>
           </div>
         </div>
-        <div class="project-image-group project-image-group--no-gap" style="gap: 0;">
+        <div
+          class="project-image-group project-image-group--no-gap"
+          style="gap: 0"
+        >
           <video
             src="images/Haystack shorts/Video Project 9 (1).mp4"
             autoplay
@@ -282,7 +270,6 @@
           />
         </div>
       </div>
-
     </main>
 
     <footer class="footer" id="footer">
@@ -294,17 +281,17 @@
       function toggleSection(id, btn) {
         const el = document.getElementById(id);
         if (!el) return;
-        if (el.style.display === 'none') {
-          el.style.display = '';
-          btn.textContent = 'Close';
+        if (el.style.display === "none") {
+          el.style.display = "";
+          btn.textContent = "Close";
         } else {
-          el.style.display = 'none';
-          btn.textContent = 'View';
+          el.style.display = "none";
+          btn.textContent = "View";
         }
       }
 
       // Ensure overview hero video plays with sound
-      const heroVideo = document.querySelector('.project-image--hero');
+      const heroVideo = document.querySelector(".project-image--hero");
       if (heroVideo) {
         heroVideo.muted = false;
         const playPromise = heroVideo.play();
@@ -315,12 +302,16 @@
             heroVideo.play();
             const enableSound = () => {
               heroVideo.muted = false;
-              ['click', 'touchstart', 'keydown'].forEach(evt => window.removeEventListener(evt, enableSound));
+              ["click", "touchstart", "keydown"].forEach((evt) =>
+                window.removeEventListener(evt, enableSound),
+              );
             };
-            ['click', 'touchstart', 'keydown'].forEach(evt => window.addEventListener(evt, enableSound));
+            ["click", "touchstart", "keydown"].forEach((evt) =>
+              window.addEventListener(evt, enableSound),
+            );
           });
         }
-        heroVideo.addEventListener('click', () => {
+        heroVideo.addEventListener("click", () => {
           if (heroVideo.muted) {
             heroVideo.muted = false;
           } else if (heroVideo.paused) {
