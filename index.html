@@ -405,6 +405,8 @@
                   class="tabs__item tabs__item--active"
                   data-tab="explorations"
                   id="tab-explorations"
+                  aria-controls="explorations-filter-options"
+                  aria-expanded="false"
                 >
                   <span id="explorations-filter-label">Explorations</span>
                 </button>
@@ -414,6 +416,7 @@
                   ></summary>
                   <div
                     class="tabs__filter-options"
+                    id="explorations-filter-options"
                     role="group"
                     aria-label="Filter Explorations by project type"
                   >
@@ -994,8 +997,10 @@
       const contents = document.querySelectorAll(".tab-content");
 
       const explorations = document.getElementById("content-explorations");
+      const explorationTab = document.getElementById("tab-explorations");
       const explorationFilter = document.getElementById("explorations-filter");
       const filterTrigger = explorationFilter.querySelector("summary");
+      const explorationControls = explorationFilter.parentElement;
       const explorationLabel = document.getElementById(
         "explorations-filter-label",
       );
@@ -1082,14 +1087,17 @@
           filterTrigger.focus({ preventScroll: true });
         });
       });
-      explorationFilter.addEventListener("keydown", (event) => {
+      explorationFilter.addEventListener("toggle", () => {
+        explorationTab.setAttribute("aria-expanded", String(explorationFilter.open));
+      });
+      explorationControls.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || !explorationFilter.open) return;
         event.preventDefault();
         explorationFilter.open = false;
         filterTrigger.focus({ preventScroll: true });
       });
       document.addEventListener("pointerdown", (event) => {
-        if (explorationFilter.open && !explorationFilter.contains(event.target))
+        if (explorationFilter.open && !explorationControls.contains(event.target))
           explorationFilter.open = false;
       });
 
@@ -1136,6 +1144,10 @@
 
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
+          if (tab === explorationTab && tab.classList.contains("tabs__item--active")) {
+            explorationFilter.open = !explorationFilter.open;
+            return;
+          }
           explorationFilter.open = false;
           activateTab(tab.dataset.tab);
         });
