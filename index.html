@@ -97,7 +97,10 @@
     <script>
       function getInitialPortfolioTab() {
         const hash = window.location.hash.slice(1);
-        if (hash === "case-studies" || hash === "explorations") return hash;
+        if (hash === "case-studies") return "case-studies";
+        if (hash === "explorations" || hash.startsWith("explorations/")) {
+          return "explorations";
+        }
 
         try {
           if (sessionStorage.getItem("portfolioReturnFromProject") === "true") {
@@ -993,7 +996,6 @@
       const explorations = document.getElementById("content-explorations");
       const explorationFilter = document.getElementById("explorations-filter");
       const filterTrigger = explorationFilter.querySelector("summary");
-      const explorationTab = document.getElementById("tab-explorations");
       const explorationLabel = document.getElementById(
         "explorations-filter-label",
       );
@@ -1050,19 +1052,27 @@
           });
       }
 
-      try {
-        if (sessionStorage.getItem("portfolioReturnFromProject") === "true") {
-          const saved = sessionStorage.getItem("portfolioExplorationFilter");
-          if (
-            explorationOptions.some(
-              (option) => option.dataset.category === saved,
-            )
-          ) {
-            explorationCategory = saved;
-          }
+      function syncPortfolioFromLocation() {
+        const tabId = getInitialPortfolioTab();
+        const filter = window.location.hash.match(/^#explorations\/(.*)$/);
+        let category = filter?.[1];
+
+        if (!filter && tabId === "explorations") {
+          try {
+            if (sessionStorage.getItem("portfolioReturnFromProject") === "true") {
+              category = sessionStorage.getItem("portfolioExplorationFilter");
+            }
+          } catch (e) {}
         }
-      } catch (e) {}
-      filterExplorations();
+
+        const selected = explorationOptions.find(
+          (option) => option.dataset.category === category,
+        );
+        explorationCategory = selected?.dataset.category ?? "all";
+        filterExplorations();
+        activateTab(tabId, !filter && explorationCategory !== "all");
+      }
+
       explorationOptions.forEach((option) => {
         option.addEventListener("click", () => {
           explorationCategory = option.dataset.category;
@@ -1115,7 +1125,11 @@
 
         if (updateState) {
           try {
-            history.replaceState(null, "", "#" + tabId);
+            const filterPath =
+              tabId === "explorations" && explorationCategory !== "all"
+                ? "/" + explorationCategory
+                : "";
+            history.replaceState(null, "", "#" + tabId + filterPath);
           } catch (e) {}
         }
       }
@@ -1123,15 +1137,11 @@
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
           explorationFilter.open = false;
-          if (tab === explorationTab) {
-            explorationCategory = "all";
-            filterExplorations();
-          }
-          activateTab(tab.dataset.tab, true);
+          activateTab(tab.dataset.tab);
         });
       });
 
-      activateTab(getInitialPortfolioTab(), false);
+      syncPortfolioFromLocation();
 
       // Save scroll position and active tab when clicking into a project
       document.querySelectorAll(".project-card").forEach((card) => {
@@ -1182,13 +1192,11 @@
 
       // Listen for browser back / forward navigation and tab visibility
       window.addEventListener("pageshow", (event) => {
-        if (event.persisted) activateTab(getInitialPortfolioTab(), false);
+        if (event.persisted) syncPortfolioFromLocation();
         restoreScrollPosition();
       });
 
-      window.addEventListener("popstate", () => {
-        activateTab(getInitialPortfolioTab(), false);
-      });
+      window.addEventListener("popstate", syncPortfolioFromLocation);
 
       // Video autoplay and interaction handling
       const portfolioVideos = document.querySelectorAll("video");
