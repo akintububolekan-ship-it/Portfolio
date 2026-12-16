@@ -59,19 +59,27 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="index.css" />
-    
+
     <!-- Vercel Web Analytics -->
     <script>
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+      window.va =
+        window.va ||
+        function () {
+          (window.vaq = window.vaq || []).push(arguments);
+        };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    
+
     <!-- Vercel Speed Insights -->
     <script>
-      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+      window.si =
+        window.si ||
+        function () {
+          (window.siq = window.siq || []).push(arguments);
+        };
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    
+
     <script>
       (function () {
         try {
@@ -189,7 +197,7 @@
         <p class="bio__social">
           You can grab my
           <a
-            href="https://drive.google.com/file/d/1SPlLO8AcPkd9h8EI_an94EAfdphumO-Z/view?usp=sharing"
+            href="https://drive.google.com/file/d/1T1mE2efHz54LGzRnSW2v1bOLuquvSuMl/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             class="social-chip"
@@ -1064,7 +1072,9 @@
 
         if (!filter && tabId === "explorations") {
           try {
-            if (sessionStorage.getItem("portfolioReturnFromProject") === "true") {
+            if (
+              sessionStorage.getItem("portfolioReturnFromProject") === "true"
+            ) {
               category = sessionStorage.getItem("portfolioExplorationFilter");
             }
           } catch (e) {}
@@ -1088,7 +1098,10 @@
         });
       });
       explorationFilter.addEventListener("toggle", () => {
-        explorationTab.setAttribute("aria-expanded", String(explorationFilter.open));
+        explorationTab.setAttribute(
+          "aria-expanded",
+          String(explorationFilter.open),
+        );
       });
       explorationControls.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || !explorationFilter.open) return;
@@ -1097,7 +1110,10 @@
         filterTrigger.focus({ preventScroll: true });
       });
       document.addEventListener("pointerdown", (event) => {
-        if (explorationFilter.open && !explorationControls.contains(event.target))
+        if (
+          explorationFilter.open &&
+          !explorationControls.contains(event.target)
+        )
           explorationFilter.open = false;
       });
 
@@ -1144,7 +1160,10 @@
 
       tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
-          if (tab === explorationTab && tab.classList.contains("tabs__item--active")) {
+          if (
+            tab === explorationTab &&
+            tab.classList.contains("tabs__item--active")
+          ) {
             explorationFilter.open = !explorationFilter.open;
             return;
           }
