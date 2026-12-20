@@ -1733,14 +1733,14 @@ video.project-card__image {
 
 /* ===== CASE STUDY CONTENT WIDTH ===== */
 .project-page--wide-media :is(.project-image, .project-mockups, .project-image-group),
-.project-page--wide-media .project-content:has(> .project-text) {
+.project-page--wide-media .project-content:has(> :is(.project-title, .project-text)) {
   width: calc(100% - 2 * var(--project-media-gutter));
   max-width: none;
   padding-inline: 0;
 }
 
 @media (max-width: 1080px) {
-  .project-page--wide-media .project-content:has(> .project-text):not(.project-content--screen-caption) {
+  .project-page--wide-media .project-content:has(> :is(.project-title, .project-text)) {
     padding-inline: 24px;
   }
 }
@@ -1754,6 +1754,52 @@ video.project-card__image {
 .project-page--wide-media .ab-testing-grid {
   width: calc(100cqw - 2 * var(--project-media-gutter));
   margin-inline: calc(50% - 50cqw + var(--project-media-gutter));
+}
+
+.case-study-heading--reveal {
+  view-timeline-name: --case-study-heading;
+}
+
+.case-study-heading__word,
+.case-study-heading__letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-study-heading__letter {
+    --letter-drift: 0.4em;
+    --letter-turn: 14deg;
+    animation: case-study-letter-reveal auto linear both;
+    animation-timeline: --case-study-heading;
+    animation-range: cover var(--letter-delay) cover calc(96% + var(--letter-delay));
+  }
+
+  .case-study-heading__letter:nth-child(3n + 2) {
+    --letter-drift: 0.8em;
+    --letter-turn: -18deg;
+  }
+
+  .case-study-heading__letter:nth-child(3n) {
+    --letter-drift: 0.6em;
+    --letter-turn: 24deg;
+  }
+}
+
+@keyframes case-study-letter-reveal {
+  from {
+    opacity: 0;
+    transform: translate(calc(-1 * var(--letter-drift)), 0.55em) rotate(calc(-1 * var(--letter-turn)));
+  }
+
+  8%, 93% {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(var(--letter-drift), -0.65em) rotate(var(--letter-turn));
+  }
 }
 
 /* ===== CASE STUDY SIDEBAR NAVIGATION (LEFT RAIL) ===== */

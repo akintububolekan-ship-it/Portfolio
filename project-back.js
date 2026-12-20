@@ -190,6 +190,43 @@
     });
   }
 
+  function setupCaseStudyHeadingReveal(sections) {
+    if (
+      !CSS.supports("view-timeline-name: --case-study-heading") ||
+      !CSS.supports("animation-range: cover 0% cover 96%") ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    for (const { element: heading } of sections) {
+      if (heading.childElementCount) continue;
+
+      const label = heading.textContent.trim();
+      const visual = document.createElement("span");
+      visual.setAttribute("aria-hidden", "true");
+      let index = 0;
+
+      for (const word of label.split(/\s+/)) {
+        if (index > 0) visual.append(" ");
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "case-study-heading__word";
+
+        for (const letter of word) {
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "case-study-heading__letter";
+          letterSpan.style.setProperty("--letter-delay", `${(index % 9) * 0.45}%`);
+          letterSpan.textContent = letter;
+          wordSpan.append(letterSpan);
+          index++;
+        }
+        visual.append(wordSpan);
+      }
+
+      heading.classList.add("case-study-heading--reveal");
+      heading.setAttribute("aria-label", label);
+      heading.replaceChildren(visual);
+    }
+  }
+
   function openCaseStudySection(section) {
     if (section.expand) {
       section.expand();
@@ -253,6 +290,7 @@
     const supportsReportViews = main.classList.contains("project-page--wide-media");
     if (supportsReportViews) {
       setupCaseStudySections(main, allSections);
+      setupCaseStudyHeadingReveal(allSections);
     }
     if (sections.length < 2) return;
 
