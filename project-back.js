@@ -190,13 +190,24 @@
     });
   }
 
-  function setupCaseStudyHeadingReveal(sections) {
-    if (
-      !CSS.supports("view-timeline-name: --case-study-heading") ||
-      !CSS.supports("animation-range: cover 0% cover 96%") ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+  function setupCaseStudyReveal(main, sections) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          const passedViewport = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
+          entry.target.classList.toggle("project-image--awaiting-reveal", !entry.isIntersecting && !passedViewport);
+        }
+      }, { rootMargin: "0px 0px -16px" });
+
+      main.querySelectorAll("img.project-image").forEach((image) => {
+        image.classList.add("project-image--scroll-reveal");
+        observer.observe(image);
+      });
+    }
+
+    const revealTargets = [];
     for (const { element: heading } of sections) {
       if (heading.childElementCount) continue;
 
@@ -213,7 +224,7 @@
         for (const letter of word) {
           const letterSpan = document.createElement("span");
           letterSpan.className = "case-study-heading__letter";
-          letterSpan.style.setProperty("--letter-delay", `${(index % 9) * 0.45}%`);
+          letterSpan.style.setProperty("--letter-delay", String((index % 9) / 8));
           letterSpan.textContent = letter;
           wordSpan.append(letterSpan);
           index++;
@@ -221,10 +232,74 @@
         visual.append(wordSpan);
       }
 
-      heading.classList.add("case-study-heading--reveal");
       heading.setAttribute("aria-label", label);
       heading.replaceChildren(visual);
+      revealTargets.push(heading);
     }
+
+    const paragraphs = new Set();
+    for (const section of sections) {
+      for (const block of section.blocks) {
+        block.querySelectorAll(".project-text p").forEach((paragraph) => paragraphs.add(paragraph));
+      }
+    }
+
+    for (const paragraph of paragraphs) {
+      const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      let index = 0;
+      for (const node of nodes) {
+        if (!node.data.trim()) continue;
+        const fragment = document.createDocumentFragment();
+        for (const token of node.data.split(/(\s+)/)) {
+          if (!token) continue;
+          if (/^\s+$/.test(token)) {
+            fragment.append(token);
+            continue;
+          }
+          const word = document.createElement("span");
+          word.className = "case-study-copy__word";
+          word.style.setProperty("--letter-delay", String((index % 9) / 8));
+          word.textContent = token;
+          fragment.append(word);
+          index++;
+        }
+        node.replaceWith(fragment);
+      }
+
+      if (index > 0) revealTargets.push(paragraph);
+    }
+
+    if (!revealTargets.length) return;
+
+    const clampProgress = (value) => Math.max(0, Math.min(1, value));
+    let frame;
+
+    function updateSectionReveal() {
+      frame = undefined;
+      const height = window.innerHeight;
+      const exitDistance = Math.min(64, height * 0.12);
+      const bounds = revealTargets.map((element) => element.getBoundingClientRect());
+
+      revealTargets.forEach((element, index) => {
+        const { top, bottom, height: elementHeight } = bounds[index];
+        const entry = elementHeight > 0 && top < height ? 1 : 0;
+        const exit = clampProgress((exitDistance - bottom) / exitDistance);
+        element.style.setProperty("--section-entry", entry);
+        element.style.setProperty("--section-exit", exit);
+      });
+    }
+
+    function scheduleSectionReveal() {
+      if (frame === undefined) frame = requestAnimationFrame(updateSectionReveal);
+    }
+
+    window.addEventListener("scroll", scheduleSectionReveal, { passive: true });
+    window.addEventListener("resize", scheduleSectionReveal);
+    if ("ResizeObserver" in window) new ResizeObserver(scheduleSectionReveal).observe(main);
+    updateSectionReveal();
   }
 
   function openCaseStudySection(section) {
@@ -290,7 +365,7 @@
     const supportsReportViews = main.classList.contains("project-page--wide-media");
     if (supportsReportViews) {
       setupCaseStudySections(main, allSections);
-      setupCaseStudyHeadingReveal(allSections);
+      setupCaseStudyReveal(main, allSections);
     }
     if (sections.length < 2) return;
 

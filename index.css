@@ -219,6 +219,26 @@ video {
   fill: currentColor;
 }
 
+#link-resume:is(:hover, :focus-visible) .tool-icon {
+  color: #0f9d58;
+}
+
+#link-x .tool-icon {
+  color: inherit;
+}
+
+#link-x:is(:hover, :focus-visible) .tool-icon {
+  color: #000;
+}
+
+#link-dribbble:is(:hover, :focus-visible) .tool-icon {
+  color: #ea4c89;
+}
+
+#link-instagram:is(:hover, :focus-visible) .tool-icon > rect {
+  fill: url(#instagram-chip-gradient);
+}
+
 .social-chip[data-tool="gmail"] .tool-icon,
 .social-chip[data-tool="email"] .tool-icon {
   width: 14px;
@@ -1756,22 +1776,57 @@ video.project-card__image {
   margin-inline: calc(50% - 50cqw + var(--project-media-gutter));
 }
 
-.case-study-heading--reveal {
-  view-timeline-name: --case-study-heading;
-}
-
 .case-study-heading__word,
 .case-study-heading__letter {
   display: inline-block;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .case-study-heading__letter {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .project-image--scroll-reveal {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition: opacity 50ms ease, translate 50ms ease, scale 50ms ease;
+    transition-delay: 100ms;
+  }
+
+  .project-image--awaiting-reveal {
+    opacity: 0;
+    translate: 0 24px;
+    scale: 0.96;
+    transition-delay: 0ms;
+  }
+
+  .case-study-heading__letter,
+  .case-study-copy__word {
+    display: inline-block;
     --letter-drift: 0.4em;
     --letter-turn: 14deg;
-    animation: case-study-letter-reveal auto linear both;
-    animation-timeline: --case-study-heading;
-    animation-range: cover var(--letter-delay) cover calc(96% + var(--letter-delay));
+    --letter-stagger: calc(var(--letter-delay) * 14ms);
+    --letter-reveal-delay: calc(var(--letter-stagger) + var(--copy-reveal-delay, 0ms));
+    --letter-reveal-duration: calc(50ms - var(--letter-stagger));
+    --letter-entry: clamp(0, 1 - var(--section-entry, 1) * 1.35 + var(--letter-delay) * 0.35, 1);
+    --letter-exit: clamp(0, var(--section-exit, 0) * 1.35 - var(--letter-delay) * 0.35, 1);
+    --letter-flight: calc(var(--letter-exit) - var(--letter-entry));
+    opacity: calc(1 - max(var(--letter-entry), var(--letter-exit)));
+    transform:
+      translate(calc(var(--letter-drift) * var(--letter-flight)), calc(-0.65em * var(--letter-flight)))
+      rotate(calc(var(--letter-turn) * var(--letter-flight)));
+    transition:
+      opacity var(--letter-reveal-duration) ease-out var(--letter-reveal-delay),
+      transform var(--letter-reveal-duration) ease-out var(--letter-reveal-delay);
+  }
+
+  .case-study-copy__word {
+    --letter-drift: 0.2em;
+    --letter-turn: 5deg;
+    --copy-reveal-delay: calc(50ms * var(--section-entry, 1) * (1 - var(--section-exit, 0)));
+  }
+
+  p:focus-within .case-study-copy__word {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .case-study-heading__letter:nth-child(3n + 2) {
@@ -1782,23 +1837,6 @@ video.project-card__image {
   .case-study-heading__letter:nth-child(3n) {
     --letter-drift: 0.6em;
     --letter-turn: 24deg;
-  }
-}
-
-@keyframes case-study-letter-reveal {
-  from {
-    opacity: 0;
-    transform: translate(calc(-1 * var(--letter-drift)), 0.55em) rotate(calc(-1 * var(--letter-turn)));
-  }
-
-  8%, 93% {
-    opacity: 1;
-    transform: none;
-  }
-
-  to {
-    opacity: 0;
-    transform: translate(var(--letter-drift), -0.65em) rotate(var(--letter-turn));
   }
 }
 
