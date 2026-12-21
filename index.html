@@ -172,7 +172,9 @@
             rel="noopener noreferrer"
             class="bio__link bio__company-link"
             id="link-rovingheights"
-            >Rovingheights</a
+            >Rovingheights<span class="bio__company-reveal" aria-hidden="true"
+              ><img src="images/image%202313%20Rovingheights%20logo.svg" alt=""
+            /></span></a
           >,
           <a
             href="https://www.nedsiscloud.com/"
@@ -180,7 +182,9 @@
             rel="noopener noreferrer"
             class="bio__link bio__company-link"
             id="link-nedsis"
-            >Nedsis</a
+            >Nedsis<span class="bio__company-reveal" aria-hidden="true"
+              ><img src="images/nedsis-symbol.svg" alt=""
+            /></span></a
           >
           and interaction design at
           <a
@@ -189,7 +193,9 @@
             rel="noopener noreferrer"
             class="bio__link bio__company-link"
             id="link-nauta"
-            >Nauta ai.</a
+            >Nauta ai<span class="bio__company-reveal" aria-hidden="true"
+              ><img src="images/nauta-logo.svg" alt=""
+            /></span>.</a
           >
           Where I designed socio-commerce systems and user-centric payment and
           ai powered solutions.
@@ -962,6 +968,36 @@
     </footer>
 
     <script>
+      document.querySelectorAll(".bio__company-link").forEach((link) => {
+        const bio = link.closest(".bio__details");
+        const slot = link.querySelector(".bio__company-reveal");
+        const revealed = "bio__company-link--revealed";
+
+        function revealCompanyLogo() {
+          const style = getComputedStyle(link);
+          const logoSpace = parseFloat(style.getPropertyValue("--company-logo-space")) *
+            parseFloat(style.fontSize);
+          const textEnd = link.getBoundingClientRect().right - slot.getBoundingClientRect().width;
+          const overflow = textEnd + logoSpace > bio.getBoundingClientRect().right;
+          link.classList.toggle("bio__company-link--overflow", overflow);
+          link.classList.add(revealed);
+        }
+
+        link.addEventListener("pointerenter", revealCompanyLogo);
+        link.addEventListener("focus", () => {
+          if (link.matches(":focus-visible")) revealCompanyLogo();
+        });
+        link.addEventListener("pointerleave", () => {
+          if (!link.matches(":focus-visible")) link.classList.remove(revealed);
+        });
+        link.addEventListener("blur", () => {
+          if (!link.matches(":hover")) link.classList.remove(revealed);
+        });
+        window.addEventListener("resize", () => {
+          if (link.classList.contains(revealed)) revealCompanyLogo();
+        });
+      });
+
       const reduceButtonMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       );
