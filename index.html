@@ -145,17 +145,23 @@
   <body>
     <main class="portfolio" id="portfolio">
       <!-- Avatar with dither hover effect -->
-      <canvas
-        class="avatar"
-        id="avatar"
-        width="92"
-        height="92"
-        role="button"
-        tabindex="0"
-        aria-label="Profile image"
-        data-src-default="images/Profile image.png"
-        data-src-hover="images/Image (Profile).svg"
-      ></canvas>
+      <div class="avatar-wrap">
+        <canvas
+          class="avatar"
+          id="avatar"
+          width="92"
+          height="92"
+          role="button"
+          tabindex="0"
+          aria-label="Profile image"
+          data-src-default="images/Profile image.png"
+          data-src-hover="images/Image (Profile).svg"
+        ></canvas>
+        <span class="avatar-cap" role="button" tabindex="0" aria-label="Flip the Santa hat tip">
+          <span class="avatar-cap__tip"></span>
+          <span class="avatar-cap__brim"></span>
+        </span>
+      </div>
 
       <!-- Bio -->
       <section class="bio" id="bio">
@@ -962,6 +968,14 @@
     </main>
 
     <!-- Footer -->
+    <div class="snowman" aria-hidden="true">
+      <img class="snowman__poster" src="images/snowman.png" alt="" width="272" height="326" />
+    </div>
+
+    <div class="christmas-tree">
+      <img class="christmas-tree__poster" src="images/christmas-tree.png" alt="" width="300" height="366" />
+    </div>
+
     <footer class="footer" id="footer">
       <div class="footer__divider"></div>
       <p class="footer__text">© 2026 Ola. All rights reserved.</p>
@@ -1001,6 +1015,7 @@
       const reduceButtonMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       );
+
       document
         .querySelectorAll(".social-chip, .send-mail-btn")
         .forEach((link) => {
@@ -1364,6 +1379,59 @@
         });
       }
 
+      const cap = document.querySelector(".avatar-cap");
+      const capTip = cap.querySelector(".avatar-cap__tip");
+      const leftAngle = -140;
+      let tipAngle = 0;
+      let capDrag;
+      let capMotion;
+
+      function settleCap(angle, swing) {
+        const start = tipAngle;
+        tipAngle = angle;
+        capTip.style.transform = `rotate(${angle}deg)`;
+        capMotion?.cancel();
+        if (reduceButtonMotion.matches) return;
+        capMotion = capTip.animate(
+          [start, angle + swing, angle - swing / 3, angle].map((position) => ({
+            transform: `rotate(${position}deg)`,
+          })),
+          { duration: 420, easing: "ease-in-out" },
+        );
+      }
+
+      cap.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        capMotion?.cancel();
+        capDrag = { id: event.pointerId, x: event.clientX, angle: tipAngle };
+        cap.setPointerCapture(event.pointerId);
+      });
+
+      cap.addEventListener("pointermove", (event) => {
+        if (capDrag?.id !== event.pointerId) return;
+        const movement = event.clientX - capDrag.x;
+        tipAngle = Math.min(0, Math.max(leftAngle, capDrag.angle + movement * 5));
+        capTip.style.transform = `rotate(${tipAngle}deg)`;
+      });
+
+      function finishCapDrag(event) {
+        if (capDrag?.id !== event.pointerId) return;
+        const tapped = event.type === "pointerup" && Math.abs(event.clientX - capDrag.x) < 3;
+        capDrag = undefined;
+        const angle = tipAngle < leftAngle / 2 ? leftAngle : 0;
+        settleCap(angle, (angle === 0 ? 1 : -1) * (tapped ? 22 : 8));
+      }
+
+      cap.addEventListener("pointerup", finishCapDrag);
+      cap.addEventListener("pointercancel", finishCapDrag);
+      cap.addEventListener("lostpointercapture", finishCapDrag);
+      cap.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        const angle = tipAngle === 0 ? leftAngle : 0;
+        settleCap(angle, angle === 0 ? 8 : -8);
+      });
+
       // Dither hover effect for avatar
       const avatarCanvas = document.getElementById("avatar");
       if (avatarCanvas) {
@@ -1524,6 +1592,16 @@
         });
       }
     </script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="snowman.js"></script>
+    <script type="module" src="christmas-tree.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
