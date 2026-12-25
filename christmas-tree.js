@@ -19,6 +19,10 @@ async function showChristmasTree() {
     renderer.dispose();
     throw error;
   }
+  if (!container.isConnected) {
+    renderer.dispose();
+    return;
+  }
 
   const tree = model.getObjectByName("TreePivot");
   const gifts = [1, 2, 3].map((number) => {
@@ -124,10 +128,11 @@ async function showChristmasTree() {
   }
 
   function requestDraw() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (container.isConnected && !frame) frame = requestAnimationFrame(draw);
   }
 
   function resize() {
+    if (!container.isConnected) return;
     const { width, height } = container.getBoundingClientRect();
     const stageWidth = canvas.getBoundingClientRect().width;
     unitsPerPixel = (camera.top - camera.bottom) / Math.max(height, 1);
@@ -236,6 +241,11 @@ async function showChristmasTree() {
   });
   reducedMotion.addEventListener("change", requestDraw);
   window.addEventListener("resize", resize);
+  window.addEventListener("christmasend", () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(giftTimer);
+    renderer.dispose();
+  }, { once: true });
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     container.classList.remove("christmas-tree--rendered");
@@ -251,6 +261,6 @@ async function showChristmasTree() {
   container.classList.add("christmas-tree--rendered");
 }
 
-showChristmasTree().catch((error) => {
+if (container) showChristmasTree().catch((error) => {
   console.warn("The 3D Christmas tree could not load. Showing the Blender render.", error);
 });

@@ -187,6 +187,10 @@ async function showSnowman() {
     renderer.dispose();
     throw error;
   }
+  if (!container.isConnected) {
+    renderer.dispose();
+    return;
+  }
   scene.add(model);
 
   const camera = new THREE.OrthographicCamera(-2, 2, 2.11, -2.11, 0.1, 30);
@@ -331,10 +335,11 @@ async function showSnowman() {
   }
 
   function requestDraw() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (container.isConnected && !frame) frame = requestAnimationFrame(draw);
   }
 
   function resize() {
+    if (!container.isConnected) return;
     const { width, height } = container.getBoundingClientRect();
     const halfWidth = (height ? width / height : 1) * camera.top;
     const stageWidth = renderer.domElement.getBoundingClientRect().width;
@@ -478,6 +483,11 @@ async function showSnowman() {
   window.addEventListener("blur", resetGaze);
   reducedMotion.addEventListener("change", resetGaze);
   window.addEventListener("resize", resize);
+  window.addEventListener("christmasend", () => {
+    cancelAnimationFrame(frame);
+    clearTimeout(reattachTimer);
+    renderer.dispose();
+  }, { once: true });
 
   renderer.domElement.addEventListener("webglcontextlost", () => {
     container.classList.remove("snowman--rendered");
@@ -491,6 +501,6 @@ async function showSnowman() {
   container.classList.add("snowman--rendered");
 }
 
-showSnowman().catch((error) => {
+if (container) showSnowman().catch((error) => {
   console.warn("The 3D snowman could not load. Showing the Blender render.", error);
 });

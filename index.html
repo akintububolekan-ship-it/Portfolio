@@ -157,10 +157,12 @@
           data-src-default="images/Profile image.png"
           data-src-hover="images/Image (Profile).svg"
         ></canvas>
-        <span class="avatar-cap" role="button" tabindex="0" aria-label="Flip the Santa hat tip">
-          <span class="avatar-cap__tip"></span>
-          <span class="avatar-cap__brim"></span>
-        </span>
+        <template data-christmas>
+          <span class="avatar-cap" role="button" tabindex="0" aria-label="Flip the Santa hat tip">
+            <span class="avatar-cap__tip"></span>
+            <span class="avatar-cap__brim"></span>
+          </span>
+        </template>
       </div>
 
       <!-- Bio -->
@@ -967,21 +969,45 @@
       </section>
     </main>
 
+    <template data-christmas>
+      <canvas class="snowfall" aria-hidden="true"></canvas>
+      <div class="snowman" aria-hidden="true">
+        <img class="snowman__poster" src="images/snowman.png" alt="" width="272" height="326" />
+      </div>
+
+      <div class="christmas-tree">
+        <img class="christmas-tree__poster" src="images/christmas-tree.png" alt="" width="300" height="366" />
+      </div>
+    </template>
+
     <!-- Footer -->
-    <div class="snowman" aria-hidden="true">
-      <img class="snowman__poster" src="images/snowman.png" alt="" width="272" height="326" />
-    </div>
-
-    <div class="christmas-tree">
-      <img class="christmas-tree__poster" src="images/christmas-tree.png" alt="" width="300" height="366" />
-    </div>
-
     <footer class="footer" id="footer">
       <div class="footer__divider"></div>
       <p class="footer__text">© 2026 Ola. All rights reserved.</p>
     </footer>
 
     <script>
+      const christmasEnd = Date.parse("2027-01-03T00:00:00+01:00");
+      const christmasDecorations = [];
+      if (Date.now() < christmasEnd) {
+        document.querySelectorAll("template[data-christmas]").forEach((template) => {
+          const content = template.content.cloneNode(true);
+          christmasDecorations.push(...content.children);
+          template.before(content);
+        });
+
+        function endChristmasOnSchedule() {
+          const remaining = christmasEnd - Date.now();
+          if (remaining > 0) {
+            setTimeout(endChristmasOnSchedule, Math.min(remaining, 2147483647));
+            return;
+          }
+          christmasDecorations.forEach((decoration) => decoration.remove());
+          window.dispatchEvent(new Event("christmasend"));
+        }
+        endChristmasOnSchedule();
+      }
+
       document.querySelectorAll(".bio__company-link").forEach((link) => {
         const bio = link.closest(".bio__details");
         const slot = link.querySelector(".bio__company-reveal");
@@ -1380,57 +1406,59 @@
       }
 
       const cap = document.querySelector(".avatar-cap");
-      const capTip = cap.querySelector(".avatar-cap__tip");
-      const leftAngle = -140;
-      let tipAngle = 0;
-      let capDrag;
-      let capMotion;
+      if (cap) {
+        const capTip = cap.querySelector(".avatar-cap__tip");
+        const leftAngle = -140;
+        let tipAngle = 0;
+        let capDrag;
+        let capMotion;
 
-      function settleCap(angle, swing) {
-        const start = tipAngle;
-        tipAngle = angle;
-        capTip.style.transform = `rotate(${angle}deg)`;
-        capMotion?.cancel();
-        if (reduceButtonMotion.matches) return;
-        capMotion = capTip.animate(
-          [start, angle + swing, angle - swing / 3, angle].map((position) => ({
-            transform: `rotate(${position}deg)`,
-          })),
-          { duration: 420, easing: "ease-in-out" },
-        );
+        function settleCap(angle, swing) {
+          const start = tipAngle;
+          tipAngle = angle;
+          capTip.style.transform = `rotate(${angle}deg)`;
+          capMotion?.cancel();
+          if (reduceButtonMotion.matches) return;
+          capMotion = capTip.animate(
+            [start, angle + swing, angle - swing / 3, angle].map((position) => ({
+              transform: `rotate(${position}deg)`,
+            })),
+            { duration: 420, easing: "ease-in-out" },
+          );
+        }
+
+        cap.addEventListener("pointerdown", (event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          capMotion?.cancel();
+          capDrag = { id: event.pointerId, x: event.clientX, angle: tipAngle };
+          cap.setPointerCapture(event.pointerId);
+        });
+
+        cap.addEventListener("pointermove", (event) => {
+          if (capDrag?.id !== event.pointerId) return;
+          const movement = event.clientX - capDrag.x;
+          tipAngle = Math.min(0, Math.max(leftAngle, capDrag.angle + movement * 5));
+          capTip.style.transform = `rotate(${tipAngle}deg)`;
+        });
+
+        function finishCapDrag(event) {
+          if (capDrag?.id !== event.pointerId) return;
+          const tapped = event.type === "pointerup" && Math.abs(event.clientX - capDrag.x) < 3;
+          capDrag = undefined;
+          const angle = tipAngle < leftAngle / 2 ? leftAngle : 0;
+          settleCap(angle, (angle === 0 ? 1 : -1) * (tapped ? 22 : 8));
+        }
+
+        cap.addEventListener("pointerup", finishCapDrag);
+        cap.addEventListener("pointercancel", finishCapDrag);
+        cap.addEventListener("lostpointercapture", finishCapDrag);
+        cap.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          const angle = tipAngle === 0 ? leftAngle : 0;
+          settleCap(angle, angle === 0 ? 8 : -8);
+        });
       }
-
-      cap.addEventListener("pointerdown", (event) => {
-        if (!event.isPrimary || event.button !== 0) return;
-        capMotion?.cancel();
-        capDrag = { id: event.pointerId, x: event.clientX, angle: tipAngle };
-        cap.setPointerCapture(event.pointerId);
-      });
-
-      cap.addEventListener("pointermove", (event) => {
-        if (capDrag?.id !== event.pointerId) return;
-        const movement = event.clientX - capDrag.x;
-        tipAngle = Math.min(0, Math.max(leftAngle, capDrag.angle + movement * 5));
-        capTip.style.transform = `rotate(${tipAngle}deg)`;
-      });
-
-      function finishCapDrag(event) {
-        if (capDrag?.id !== event.pointerId) return;
-        const tapped = event.type === "pointerup" && Math.abs(event.clientX - capDrag.x) < 3;
-        capDrag = undefined;
-        const angle = tipAngle < leftAngle / 2 ? leftAngle : 0;
-        settleCap(angle, (angle === 0 ? 1 : -1) * (tapped ? 22 : 8));
-      }
-
-      cap.addEventListener("pointerup", finishCapDrag);
-      cap.addEventListener("pointercancel", finishCapDrag);
-      cap.addEventListener("lostpointercapture", finishCapDrag);
-      cap.addEventListener("keydown", (event) => {
-        if (event.key !== "Enter" && event.key !== " ") return;
-        event.preventDefault();
-        const angle = tipAngle === 0 ? leftAngle : 0;
-        settleCap(angle, angle === 0 ? 8 : -8);
-      });
 
       // Dither hover effect for avatar
       const avatarCanvas = document.getElementById("avatar");
@@ -1600,8 +1628,13 @@
         }
       }
     </script>
-    <script type="module" src="snowman.js"></script>
-    <script type="module" src="christmas-tree.js"></script>
+    <script type="module">
+      if (Date.now() < christmasEnd) {
+        import("./snowman.js").catch(console.warn);
+        import("./christmas-tree.js").catch(console.warn);
+        import("./snowfall.js").catch(console.warn);
+      }
+    </script>
     <script defer src="/_vercel/insights/script.js"></script>
   </body>
 </html>
