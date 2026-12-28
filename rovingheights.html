@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rovingheights Case Study — Ola</title>
+    <title>Ola — Rovingheights</title>
     <meta
       name="description"
       content="A detailed case study of Rovingheights bookstore and e-commerce platform redesign led by Ola, Lead Product Designer & Manager."
@@ -12,32 +12,11 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="apple-touch-icon" href="images/Profile image.png" />
     <link rel="stylesheet" href="index.css" />
+    <script defer src="portfolio-preview.js"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash,
-              );
-            }
-          }
-        } catch (e) {}
-      })();
-    </script>
     <script
       defer
       src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
@@ -57,7 +36,7 @@
     <!-- Header / Navigation back -->
     <header class="project-header">
       <div class="project-header__inner">
-        <a href="index.html" class="project-header__back">
+        <a href="./" class="project-header__back">
           <svg
             width="24"
             height="24"

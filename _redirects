@@ -1,2 +1,29 @@
+/motion.html /motion 301!
+/product.html /product 301!
+/character.html /character 301!
+/email.html /email 301!
+/project /haystack 301!
+/project.html /haystack 301!
+/product-design /product 301!
+/product-design.html /product 301!
+/character-animation /character 301!
+/character-animation.html /character 301!
+/email-templates /email 301!
+/email-templates.html /email 301!
+/openhouse-cinemas /openhouse 301!
+/openhouse-cinemas.html /openhouse 301!
+/marigo-furnitures /marigo 301!
+/marigo-furnitures.html /marigo 301!
+/bron-project /bron 301!
+/bron-project.html /bron 301!
+/articulate-project /articulate 301!
+/articulate-project.html /articulate 301!
+/ifa-project /ifa 301!
+/ifa-project.html /ifa 301!
+/sprance-project /sprance 301!
+/sprance-project.html /sprance 301!
+/index / 301!
+/index.html / 301!
+
 # Netlify Pretty URLs / Clean URLs
 /*.html /:splat 301

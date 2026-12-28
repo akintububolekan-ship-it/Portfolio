@@ -1,4 +1,66 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:legacy(project(?:\\.html)?)",
+      "destination": "/haystack",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(product-design(?:\\.html)?)",
+      "destination": "/product",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(character-animation(?:\\.html)?)",
+      "destination": "/character",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(email-templates(?:\\.html)?)",
+      "destination": "/email",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(openhouse-cinemas(?:\\.html)?)",
+      "destination": "/openhouse",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(marigo-furnitures(?:\\.html)?)",
+      "destination": "/marigo",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(bron-project(?:\\.html)?)",
+      "destination": "/bron",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(articulate-project(?:\\.html)?)",
+      "destination": "/articulate",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(ifa-project(?:\\.html)?)",
+      "destination": "/ifa",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(sprance-project(?:\\.html)?)",
+      "destination": "/sprance",
+      "permanent": true
+    },
+    {
+      "source": "/:legacy(index(?:\\.html)?)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:collection(motion|product|character|email).html",
+      "destination": "/:collection",
+      "permanent": true
+    }
+  ]
 }

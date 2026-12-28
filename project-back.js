@@ -1,50 +1,33 @@
 (function () {
-  // Clean URL rewrite: Strip .html extension from the address bar on inner pages
-  (function cleanUrlBar() {
+  function getPortfolioBackUrl() {
     try {
-      if (
-        window.history &&
-        window.history.replaceState &&
-        window.location.protocol.startsWith("http")
-      ) {
-        var p = window.location.pathname;
-        if (p.endsWith(".html")) {
-          var clean = p.slice(0, -5);
-          if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-          window.history.replaceState(
-            null,
-            "",
-            clean + window.location.search + window.location.hash
-          );
+      if (document.referrer) {
+        const source = new URL(document.referrer);
+        const collectionRoutes = new Map([
+          ["product", "product"], ["product-design", "product"],
+          ["motion", "motion"], ["haystack-motion", "haystack-motion"], ["ifa-motion", "ifa-motion"],
+          ["character", "character"], ["character-animation", "character"],
+          ["email", "email"], ["email-templates", "email"],
+        ]);
+        const page = source.pathname.replace(/\/$/, "").split("/").pop().replace(/\.html$/, "");
+        const route = collectionRoutes.get(page);
+        if (source.origin === window.location.origin && route) {
+          source.pathname = source.pathname.replace(/[^/]+\/?$/, route);
+          return source.href;
         }
       }
+      const savedTab = sessionStorage.getItem("portfolioActiveTab") ||
+        localStorage.getItem("portfolioActiveTab");
+      if (savedTab) return "./#" + savedTab;
     } catch (e) {}
-  })();
+    return "./";
+  }
 
   function setupBackLink() {
     const backLink = document.querySelector(".project-header__back");
     if (!backLink) return;
 
-    let targetUrl = "index.html";
-    try {
-      if (
-        document.referrer &&
-        (document.referrer.includes("email-templates.html") ||
-          document.referrer.includes("motion.html") ||
-          document.referrer.includes("character-animation.html"))
-      ) {
-        targetUrl = document.referrer;
-      } else {
-        const savedTab =
-          sessionStorage.getItem("portfolioActiveTab") ||
-          localStorage.getItem("portfolioActiveTab");
-        if (savedTab) {
-          targetUrl = "index.html#" + savedTab;
-        }
-      }
-    } catch (e) {}
-
-    backLink.setAttribute("href", targetUrl);
+    backLink.setAttribute("href", getPortfolioBackUrl());
 
     // Left chevron icon matching reference design specification
     backLink.innerHTML = `
@@ -56,7 +39,7 @@
 
     backLink.addEventListener("click", (e) => {
       e.preventDefault();
-      window.location.href = backLink.getAttribute("href") || "index.html";
+      window.location.href = backLink.getAttribute("href") || "./";
     });
   }
 
@@ -383,28 +366,9 @@
     }
 
     // Top "< Back" link inside sidebar navigation
-    let navBackUrl = "index.html";
-    try {
-      if (
-        document.referrer &&
-        (document.referrer.includes("email-templates.html") ||
-          document.referrer.includes("motion.html") ||
-          document.referrer.includes("character-animation.html"))
-      ) {
-        navBackUrl = document.referrer;
-      } else {
-        const savedTab =
-          sessionStorage.getItem("portfolioActiveTab") ||
-          localStorage.getItem("portfolioActiveTab");
-        if (savedTab) {
-          navBackUrl = "index.html#" + savedTab;
-        }
-      }
-    } catch (e) {}
-
     const navBack = document.createElement("a");
     navBack.className = "case-study-nav__back";
-    navBack.href = navBackUrl;
+    navBack.href = getPortfolioBackUrl();
     navBack.setAttribute("aria-label", "Back to portfolio");
     navBack.innerHTML = `
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -413,7 +377,7 @@
     `;
     navBack.addEventListener("click", (e) => {
       e.preventDefault();
-      window.location.href = navBack.getAttribute("href") || "index.html";
+      window.location.href = navBack.getAttribute("href") || "./";
     });
     nav.appendChild(navBack);
 
@@ -1061,51 +1025,49 @@
 
     const caseStudies = [
       {
-        href: "rihub.html",
-        altHrefs: ["rihub"],
+        href: "rihub",
         title: "RIHUB",
         desc: "An ai powered loan recovery financial tool",
         logoSrc: "images/RIHUB Logo.svg"
       },
       {
-        href: "rovingheights.html",
-        altHrefs: ["rovingheights"],
+        href: "rovingheights",
         title: "Rovingheights",
         desc: "Bookstore &amp; E-Commerce Web Experience",
         logoSrc: "images/rovingheights-logo.svg"
       },
       {
-        href: "project.html",
-        altHrefs: ["project", "haystack"],
+        href: "haystack",
+        altHrefs: ["project"],
         title: "Haystack",
         desc: "An ai powered CRM platform",
         logoSrc: "images/Haystack Logo.svg"
       },
       {
-        href: "bron-project.html",
-        altHrefs: ["bron-project", "bron.html", "bron"],
+        href: "bron",
+        altHrefs: ["bron-project"],
         title: "Bron Crypto",
         desc: "An Ethereum powered crypto platform",
         logoSrc: "images/Bron logo.svg"
       },
       {
-        href: "articulate.html",
-        altHrefs: ["articulate", "articulate-project.html", "articulate-project"],
+        href: "articulate",
+        altHrefs: ["articulate-project"],
         title: "Articulate",
         desc: "A Private Speech Rehearsal Studio",
         logoSrc: "images/Articulate Images/UI/Haystack Logo.svg"
       },
       {
-        href: "ifa.html",
-        altHrefs: ["ifa", "ifa-project.html", "ifa-project"],
+        href: "ifa",
+        altHrefs: ["ifa-project"],
         title: "IFA ai",
         desc: "A next-generation mobile AI assistant",
         logoSrc: "images/ifa-logo.svg"
       },
       /* Sprance is temporarily hidden from the portfolio.
       {
-        href: "sprance.html",
-        altHrefs: ["sprance", "sprance-project.html", "sprance-project"],
+        href: "sprance",
+        altHrefs: ["sprance-project"],
         title: "Sprance",
         desc: "A social fitness and run-tracking app.",
         logoSrc: "images/Sprance images/UI/Haystack Logo.svg"
@@ -1115,77 +1077,68 @@
 
     const explorationStudies = [
       {
-        href: "caterpillar.html",
-        altHrefs: ["caterpillar"],
+        href: "caterpillar",
         title: "Caterpilllar studios",
         desc: "Product introduction video &amp; Storyboard",
         logoSrc: "images/Caterpilllar images/caterpillar-logo.svg"
       },
       {
-        href: "spendwise.html",
-        altHrefs: ["spendwise"],
+        href: "spendwise",
         title: "Spendwise",
         desc: "Humanizing personal wealth &amp; credit health",
         logoSrc: "images/Spendwise/Haystack Logo.svg"
       },
       {
-        href: "no-mile.html",
-        altHrefs: ["no-mile"],
+        href: "no-mile",
         title: "No mile",
         desc: "Artisan Ice Cream &amp; Desserts (F&amp;B)",
         logoSrc: "images/No Mile/Haystack Logo.svg"
       },
       {
-        href: "radiant-glow.html",
-        altHrefs: ["radiant-glow"],
+        href: "radiant-glow",
         title: "Radiant glow",
         desc: "Skincare &amp; Beauty",
         logoSrc: "images/Radiant glow/Haystack Logo.svg"
       },
       {
-        href: "haystack-motion.html",
-        altHrefs: ["haystack-motion"],
+        href: "haystack-motion",
         title: "Haystack",
         desc: "Product Introduction video",
         logoSrc: "images/Haystack Logo.svg"
       },
       {
-        href: "numen.html",
-        altHrefs: ["numen"],
+        href: "numen",
         title: "Numen",
         desc: "Ambient AI interaction &amp; expressive micro-states",
         logoSrc: "images/Numen/Haystack Logo.svg"
       },
       {
-        href: "openhouse-cinemas.html",
+        href: "openhouse",
         altHrefs: ["openhouse-cinemas"],
         title: "Openhouse cinemas",
         desc: "Entertainment &amp; Ticketing",
         logoSrc: "images/Open house/Haystack Logo.svg"
       },
       {
-        href: "mkt.html",
-        altHrefs: ["mkt"],
+        href: "mkt",
         title: "MKT",
         desc: "Social commerce narrative illustrations",
         logoSrc: "images/MKT/Haystack Logo.svg"
       },
       {
-        href: "ifa-motion.html",
-        altHrefs: ["ifa-motion"],
+        href: "ifa-motion",
         title: "IFA ai",
         desc: "Launch teaser",
         logoSrc: "images/ifa-logo.svg"
       },
       {
-        href: "baze-air.html",
-        altHrefs: ["baze-air"],
+        href: "baze-air",
         title: "Baze air",
         desc: "Airline &amp; Travel Booking",
         logoSrc: "images/Baze air/Haystack Logo.svg"
       },
       {
-        href: "marigo-furnitures.html",
+        href: "marigo",
         altHrefs: ["marigo-furnitures"],
         title: "Marigo furnitures",
         desc: "Modern Living &amp; Home Decor",
@@ -1193,19 +1146,11 @@
       }
     ];
 
-    const currentPath = window.location.pathname.toLowerCase();
-    const currentFile = (currentPath.split("/").pop() || "").replace(/[?#].*$/, "");
-    const currentSlug = currentFile.replace(/\.html$/, "");
+    const currentSlug = window.location.pathname.toLowerCase().replace(/\/$/, "")
+      .split("/").pop().replace(/\.html$/, "");
 
     function findMatch(list) {
-      return list.findIndex(function (item) {
-        if (item.href.toLowerCase() === currentFile) return true;
-        if (item.href.toLowerCase().replace(/\.html$/, "") === currentSlug) return true;
-        if (item.altHrefs && item.altHrefs.some(function (h) {
-          return h.toLowerCase() === currentFile || h.toLowerCase() === currentSlug;
-        })) return true;
-        return false;
-      });
+      return list.findIndex(({ href, altHrefs }) => href === currentSlug || altHrefs?.includes(currentSlug));
     }
 
     let activeList = caseStudies;

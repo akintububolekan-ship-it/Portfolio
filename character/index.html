@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="../" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ola — Character Design &amp; Animation Portfolio</title>
+    <title>Ola — Character Design</title>
     <meta
       name="description"
       content="Ola is a Product Designer crafting expressive character animations, interactive micro-states with Rive, and product narrative illustrations."
@@ -11,7 +12,7 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ola — Character Design &amp; Animation Portfolio" />
+    <meta property="og:title" content="Ola — Character Design" />
     <meta
       property="og:description"
       content="Interactive character animations, Rive micro-states, and narrative illustrations crafted by Ola."
@@ -20,7 +21,7 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@Olamilekan_afo" />
-    <meta name="twitter:title" content="Ola — Character Design Portfolio" />
+    <meta name="twitter:title" content="Ola — Character Design" />
     <meta
       name="twitter:description"
       content="Curated character design, interactive animations, and UI illustrations."
@@ -36,6 +37,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="index.css" />
+    <script defer src="portfolio-preview.js"></script>
 
     <style>
       .badge-counter {
@@ -72,28 +74,6 @@
         transform: translateY(0);
       }
     </style>
-      <script>
-      (function () {
-        try {
-          if (
-            window.history &&
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash
-              );
-            }
-          }
-        } catch (e) {}
-      })();
-    </script>
     <script
       defer
       src="https://browser.sentry-cdn.com/11.24.0/bundle.min.js"
@@ -104,19 +84,21 @@
     <script defer src="https://app.clearlook.dev/s/0.4.2/w.js" integrity="sha384-dwsmYw/rUbrHul8iWiOp0fhZnSv4tftNykU5homHC+36q7h0Xc1BZ/7KRI7pnymk" crossorigin="anonymous" data-key="pk_live_CCLDwtAzP3Wtlb3kHt8G1ZyV"></script>
   </head>
   <body>
-    <main class="portfolio" id="portfolio">
+    <main class="portfolio portfolio--collection" id="portfolio">
       <!-- Avatar with interactive dither hover effect -->
-      <canvas
-        class="avatar"
-        id="avatar"
-        width="92"
-        height="92"
-        role="button"
-        tabindex="0"
-        aria-label="Profile image"
-        data-src-default="images/Profile image.png"
-        data-src-hover="images/Image (Profile).svg"
-      ></canvas>
+      <div class="avatar-wrap">
+        <canvas
+          class="avatar"
+          id="avatar"
+          width="92"
+          height="92"
+          role="button"
+          tabindex="0"
+          aria-label="Profile image"
+          data-src-default="images/Profile image.png"
+          data-src-hover="images/Image (Profile).svg"
+        ></canvas>
+      </div>
 
       <!-- Bio / Intro -->
       <section class="bio" id="bio">
@@ -138,15 +120,19 @@
             data-tool="resume"
             ><svg
               class="tool-icon"
-              viewBox="0 0 16 18"
+              viewBox="0 0 20 24"
               width="12"
               height="13.5"
               fill="currentColor"
+              aria-hidden="true"
             >
+              <path d="M3 0h10l7 7v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3Z" />
+              <path d="M13 0v7h7Z" fill="#fff" opacity=".45" />
               <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M3 0C1.895 0 1 0.895 1 2V16C1 17.105 1.895 18 3 18H13C14.105 18 15 17.105 15 16V5L10 0H3ZM8 4.5C6.895 4.5 6 5.395 6 6.5C6 7.605 6.895 8.5 8 8.5C9.105 8.5 10 7.605 10 6.5C10 5.395 9.105 4.5 8 4.5ZM4 14C4 11.8 5.8 10.5 8 10.5C10.2 10.5 12 11.8 12 14C12 14.5 11.6 15 11 15H5C4.4 15 4 14.5 4 14Z"
+                d="M5 11h10v8H5zM5 15h10m-6-4v8"
+                fill="none"
+                stroke="#fff"
+                stroke-width="1.5"
               /></svg
             ><span>Resume</span></a
           >
@@ -187,13 +173,36 @@
               <defs>
                 <mask id="dribbble-fill-mask">
                   <rect width="24" height="24" fill="white" />
-                  <path d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
-                  <path d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
-                  <path d="M8.56 2.75c4.37 6 6 9.42 8 17.72" stroke="black" stroke-width="1.8" stroke-linecap="round" fill="none" />
+                  <path
+                    d="M19.13 5.09C15.22 9.14 10 10.44 2.25 10.94"
+                    stroke="black"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M21.75 12.84c-6.62-1.41-12.14 1-16.38 6.32"
+                    stroke="black"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
+                  <path
+                    d="M8.56 2.75c4.37 6 6 9.42 8 17.72"
+                    stroke="black"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    fill="none"
+                  />
                 </mask>
               </defs>
-              <circle cx="12" cy="12" r="10" fill="currentColor" mask="url(#dribbble-fill-mask)" />
-            </svg
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                fill="currentColor"
+                mask="url(#dribbble-fill-mask)"
+              /></svg
             ><span>Dribbble</span></a
           >, and
           <a
@@ -211,14 +220,33 @@
               fill="none"
             >
               <defs>
+                <linearGradient id="instagram-chip-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop stop-color="#FCAF45" />
+                  <stop offset=".45" stop-color="#E1306C" />
+                  <stop offset="1" stop-color="#833AB4" />
+                </linearGradient>
                 <mask id="insta-fill-mask">
                   <rect width="24" height="24" fill="white" />
-                  <circle cx="12" cy="12" r="4.3" fill="none" stroke="black" stroke-width="2" />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4.3"
+                    fill="none"
+                    stroke="black"
+                    stroke-width="2"
+                  />
                   <circle cx="17.3" cy="6.7" r="1.3" fill="black" />
                 </mask>
               </defs>
-              <rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor" mask="url(#insta-fill-mask)" />
-            </svg
+              <rect
+                x="2"
+                y="2"
+                width="20"
+                height="20"
+                rx="5.5"
+                fill="currentColor"
+                mask="url(#insta-fill-mask)"
+              /></svg
             ><span>Instagram</span></a
           >
         </p>
@@ -324,19 +352,19 @@
           </div>
           <a
             href="mailto:Akintububolekan@gmail.com"
-            class="social-chip nav-email-chip"
-            id="link-nav-email"
-            data-tool="gmail"
+            class="send-mail-link send-mail-btn nav-email-chip"
+            id="send-mail-link"
           >
             <svg
-              class="tool-icon"
+              class="send-mail-btn__icon"
               viewBox="0 0 192 192"
-              width="14"
-              height="14"
+              width="16"
+              height="16"
               fill="none"
+              aria-hidden="true"
             >
               <path
-                fill="url(#gmail-nav-chip-a)"
+                fill="url(#gmail-nav-a)"
                 d="M146 44h38v110c0 6.627-5.373 12-12 12h-20a6 6 0 0 1-6-6z"
               />
               <path
@@ -344,12 +372,12 @@
                 d="M46 44H8v110c0 6.627 5.373 12 12 12h20a6 6 0 0 0 6-6z"
               />
               <path
-                fill="url(#gmail-nav-chip-b)"
+                fill="url(#gmail-nav-b)"
                 d="M39.226 30.456c-8.033-6.752-20.018-5.714-26.77 2.319-6.752 8.032-5.714 20.017 2.319 26.77l76.078 63.949a8 8 0 0 0 10.295 0l76.078-63.95c8.032-6.752 9.07-18.737 2.318-26.77-6.752-8.032-18.737-9.07-26.769-2.318L96 78.18z"
               />
               <defs>
                 <linearGradient
-                  id="gmail-nav-chip-a"
+                  id="gmail-nav-a"
                   x1="165"
                   x2="165"
                   y1="44"
@@ -364,7 +392,7 @@
                   <stop offset="1" stop-color="#3186ff" />
                 </linearGradient>
                 <linearGradient
-                  id="gmail-nav-chip-b"
+                  id="gmail-nav-b"
                   x1="8"
                   x2="184"
                   y1="46.13"
@@ -395,7 +423,7 @@
       >
         <!-- 1. Spendwise -->
         <a
-          href="spendwise.html"
+          href="spendwise"
           class="project-card"
           id="project-spendwise"
           data-category="micro-states"
@@ -421,7 +449,7 @@
 
         <!-- 2. Numen -->
         <a
-          href="numen.html"
+          href="numen"
           class="project-card"
           id="project-numen"
           data-category="micro-states"
@@ -447,7 +475,7 @@
 
         <!-- 3. MKT -->
         <a
-          href="mkt.html"
+          href="mkt"
           class="project-card"
           id="project-mkt"
           data-category="illustrations"
@@ -537,154 +565,6 @@
       );
       if (bio) observer.observe(bio);
 
-      // 3. Dither Hover Effect for Profile Avatar
-      const avatarCanvas = document.getElementById("avatar");
-      if (avatarCanvas) {
-        const ctx = avatarCanvas.getContext("2d");
-        const defaultSrc = avatarCanvas.getAttribute("data-src-default");
-        const hoverSrc = avatarCanvas.getAttribute("data-src-hover");
-
-        let imgDefault = new Image();
-        let imgHover = new Image();
-
-        const bayerMatrix = [
-          [0, 8, 2, 10],
-          [12, 4, 14, 6],
-          [3, 11, 1, 9],
-          [15, 7, 13, 5],
-        ];
-
-        let ditherProgress = 0;
-        let ditherAnimationId = null;
-        let imagesLoaded = 0;
-
-        const renderDither = () => {
-          if (imagesLoaded < 2) return;
-
-          const w = avatarCanvas.width;
-          const h = avatarCanvas.height;
-
-          ctx.clearRect(0, 0, w, h);
-          ctx.drawImage(imgDefault, 0, 0, w, h);
-
-          if (ditherProgress > 0) {
-            const offCanvas = document.createElement("canvas");
-            offCanvas.width = w;
-            offCanvas.height = h;
-            const offCtx = offCanvas.getContext("2d");
-            offCtx.drawImage(imgHover, 0, 0, w, h);
-
-            const hoverData = offCtx.getImageData(0, 0, w, h);
-            const targetData = ctx.getImageData(0, 0, w, h);
-            const threshold = ditherProgress * 17;
-
-            for (let y = 0; y < h; y++) {
-              for (let x = 0; x < w; x++) {
-                const bayerY = Math.floor(y / 2) % 4;
-                const bayerX = Math.floor(x / 2) % 4;
-                const bayerValue = bayerMatrix[bayerY][bayerX];
-
-                if (bayerValue < threshold) {
-                  const idx = (y * w + x) * 4;
-                  const alphaHover = hoverData.data[idx + 3] / 255;
-
-                  if (alphaHover > 0) {
-                    const alphaBase = targetData.data[idx + 3] / 255;
-                    const outAlpha = alphaHover + alphaBase * (1 - alphaHover);
-
-                    targetData.data[idx] =
-                      (hoverData.data[idx] * alphaHover +
-                        targetData.data[idx] * alphaBase * (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 1] =
-                      (hoverData.data[idx + 1] * alphaHover +
-                        targetData.data[idx + 1] *
-                          alphaBase *
-                          (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 2] =
-                      (hoverData.data[idx + 2] * alphaHover +
-                        targetData.data[idx + 2] *
-                          alphaBase *
-                          (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 3] = outAlpha * 255;
-                  }
-                }
-              }
-            }
-            ctx.putImageData(targetData, 0, 0);
-          }
-        };
-
-        const checkLoad = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 2) renderDither();
-        };
-
-        imgDefault.onload = checkLoad;
-        imgHover.onload = checkLoad;
-
-        imgDefault.src = defaultSrc;
-        imgHover.src = hoverSrc;
-
-        const animateDither = (target) => {
-          if (ditherAnimationId) cancelAnimationFrame(ditherAnimationId);
-
-          const step = () => {
-            const diff = target - ditherProgress;
-            if (Math.abs(diff) < 0.01) {
-              ditherProgress = target;
-              renderDither();
-              return;
-            }
-            ditherProgress += diff * 0.15;
-            renderDither();
-            ditherAnimationId = requestAnimationFrame(step);
-          };
-          step();
-        };
-
-        let returnTimer = null;
-        let isTouch = false;
-
-        const triggerReveal = () => {
-          if (returnTimer) {
-            clearTimeout(returnTimer);
-            returnTimer = null;
-          }
-          animateDither(1);
-          returnTimer = setTimeout(() => {
-            animateDither(0);
-            returnTimer = null;
-          }, 700);
-        };
-
-        avatarCanvas.addEventListener(
-          "touchstart",
-          () => {
-            isTouch = true;
-          },
-          { passive: true },
-        );
-        avatarCanvas.addEventListener("mouseenter", () => {
-          if (isTouch || window.matchMedia("(hover: none)").matches) return;
-          animateDither(1);
-        });
-        avatarCanvas.addEventListener("mouseleave", () => {
-          if (isTouch || window.matchMedia("(hover: none)").matches) return;
-          animateDither(0);
-        });
-        avatarCanvas.addEventListener("click", () => {
-          triggerReveal();
-        });
-        avatarCanvas.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            triggerReveal();
-          }
-        });
-      }
     
       // Pause videos when scrolled away from viewport, resume when scrolled back into view
       if ("IntersectionObserver" in window) {
@@ -731,5 +611,6 @@
       }
 
     </script>
+    <script defer src="portfolio-intro.js"></script>
   </body>
 </html>

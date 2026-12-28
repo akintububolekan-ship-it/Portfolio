@@ -93,9 +93,13 @@ video {
   display: block;
   position: relative;
   width: max-content;
-  margin-bottom: 36px;
+  margin-bottom: var(--profile-intro-gap, 36px);
   animation: fadeInUp 0.3s ease forwards;
   touch-action: manipulation;
+}
+
+.portfolio--collection {
+  --profile-intro-gap: clamp(18px, 2.5vw, 24px);
 }
 
 .avatar {
@@ -175,6 +179,7 @@ video {
   position: fixed;
   inset: 0;
   z-index: 2;
+  display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -182,59 +187,6 @@ video {
 
 @media (prefers-reduced-motion: reduce) {
   .snowfall { display: none; }
-}
-
-/* ===== SNOWMAN ===== */
-.snowman {
-  position: fixed;
-  z-index: 3;
-  left: max(10px, env(safe-area-inset-left));
-  bottom: max(10px, env(safe-area-inset-bottom));
-  width: clamp(70px, 9vw, 120px);
-  aspect-ratio: 272 / 326;
-  pointer-events: none;
-}
-
-.snowman__poster,
-.snowman canvas {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-.snowman__poster { width: 100%; }
-.snowman canvas { width: min(76vw, 390px); max-width: none; }
-
-.snowman:not(.snowman--rendered) canvas,
-.snowman--rendered .snowman__poster {
-  visibility: hidden;
-}
-
-/* ===== CHRISTMAS TREE ===== */
-.christmas-tree {
-  position: fixed;
-  z-index: 3;
-  right: max(10px, env(safe-area-inset-right));
-  bottom: max(10px, env(safe-area-inset-bottom));
-  width: clamp(90px, 11vw, 150px);
-  aspect-ratio: 300 / 366;
-  pointer-events: none;
-}
-
-.christmas-tree__poster,
-.christmas-tree canvas {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: 100%;
-}
-
-.christmas-tree__poster { width: 100%; }
-.christmas-tree canvas { width: min(66vw, 335px); max-width: none; }
-
-.christmas-tree:not(.christmas-tree--rendered) canvas,
-.christmas-tree--rendered .christmas-tree__poster {
-  visibility: hidden;
 }
 
 /* ===== BIO SECTION ===== */
@@ -774,6 +726,14 @@ video.project-card__image {
   margin-bottom: 24px;
 }
 
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+
 .footer__text {
   font-size: 0.8125rem;
   color: #8c8c8c;
@@ -876,7 +836,7 @@ video.project-card__image {
     height: 42px;
   }
   .avatar-wrap {
-    margin-bottom: 28px;
+    margin-bottom: var(--profile-intro-gap, 28px);
   }
 
   .bio {

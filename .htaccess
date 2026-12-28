@@ -1,4 +1,19 @@
 RewriteEngine On
+RewriteRule ^(motion|product|character|email)\.html$ /RewriteEngine On
+ [R=301,L,NC]
+RewriteRule ^project(?:\.html)?$ /haystack [R=301,L,NC]
+RewriteRule ^product-design(?:\.html)?$ /product [R=301,L,NC]
+RewriteRule ^character-animation(?:\.html)?$ /character [R=301,L,NC]
+RewriteRule ^email-templates(?:\.html)?$ /email [R=301,L,NC]
+RewriteRule ^openhouse-cinemas(?:\.html)?$ /openhouse [R=301,L,NC]
+RewriteRule ^marigo-furnitures(?:\.html)?$ /marigo [R=301,L,NC]
+RewriteRule ^bron-project(?:\.html)?$ /bron [R=301,L,NC]
+RewriteRule ^articulate-project(?:\.html)?$ /articulate [R=301,L,NC]
+RewriteRule ^ifa-project(?:\.html)?$ /ifa [R=301,L,NC]
+RewriteRule ^sprance-project(?:\.html)?$ /sprance [R=301,L,NC]
+RewriteCond %{THE_REQUEST} "\s/+index(?:\.html)?(?:[?\s])" [NC]
+RewriteRule ^index(?:\.html)?$ / [R=301,L,NC]
+
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([^\.]+)$ $1.html [NC,L]

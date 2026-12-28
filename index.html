@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ola — Product & Interaction Designer</title>
+    <title>Ola — Portfolio</title>
+    <link rel="canonical" href="https://olamilekandotun.vercel.app/" />
     <meta
       name="description"
       content="Ola is a Creative & Product Designer currently building & leading design at Haystack, an AI-powered CRM platform."
@@ -12,7 +13,7 @@
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://olamilekandotun.vercel.app/" />
-    <meta property="og:title" content="Ola — Product & Interaction Designer" />
+    <meta property="og:title" content="Ola — Portfolio" />
     <meta
       property="og:description"
       content="Product & Interaction Designer currently leading design at Haystack, an AI-powered CRM platform."
@@ -36,7 +37,7 @@
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@Olamilekan_afo" />
-    <meta name="twitter:title" content="Ola — Product & Interaction Designer" />
+    <meta name="twitter:title" content="Ola — Portfolio" />
     <meta
       name="twitter:description"
       content="Product & Interaction Designer currently leading design at Haystack, an AI-powered CRM platform."
@@ -59,6 +60,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="index.css" />
+    <script defer src="portfolio-preview.js"></script>
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -80,27 +82,6 @@
     </script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
 
-    <script>
-      (function () {
-        try {
-          if (
-            window.history.replaceState &&
-            window.location.protocol.startsWith("http")
-          ) {
-            var p = window.location.pathname;
-            if (p.endsWith(".html")) {
-              var clean = p.slice(0, -5);
-              if (clean.endsWith("/index")) clean = clean.slice(0, -6) || "/";
-              window.history.replaceState(
-                null,
-                "",
-                clean + window.location.search + window.location.hash,
-              );
-            }
-          }
-        } catch (e) {}
-      })();
-    </script>
 
     <script>
       function getInitialPortfolioTab() {
@@ -553,7 +534,7 @@
         aria-label="Case studies projects"
       >
         <!-- 1. RIHUB (Product) -->
-        <a href="rihub.html" class="project-card" id="project-rihub">
+        <a href="rihub" class="project-card" id="project-rihub">
           <div class="project-card__image-container">
             <img
               src="UI/Rihub BG.png"
@@ -572,7 +553,7 @@
 
         <!-- Rovingheights (Product) -->
         <a
-          href="rovingheights.html"
+          href="rovingheights"
           class="project-card"
           id="project-rovingheights"
         >
@@ -595,7 +576,7 @@
         </a>
 
         <!-- 5. Haystack (Product) -->
-        <a href="project.html" class="project-card" id="project-haystack">
+        <a href="haystack" class="project-card" id="project-haystack">
           <div class="project-card__image-container">
             <img
               src="images/UI/Overview image.svg"
@@ -611,7 +592,7 @@
         </a>
 
         <!-- 8. Bron (Product) -->
-        <a href="bron-project.html" class="project-card" id="project-bron">
+        <a href="bron" class="project-card" id="project-bron">
           <div class="project-card__image-container">
             <img
               src="UI/Bron app/image 2285 (1) (1).png"
@@ -629,7 +610,7 @@
         </a>
 
         <!-- 11. Articulate (Product) -->
-        <a href="articulate.html" class="project-card" id="project-articulate">
+        <a href="articulate" class="project-card" id="project-articulate">
           <div class="project-card__image-container">
             <img
               src="images/Articulate Images/image 2287 (1) (1).png"
@@ -647,7 +628,7 @@
         </a>
 
         <!-- 13. IFA ai (Product) -->
-        <a href="ifa.html" class="project-card" id="project-ifa">
+        <a href="ifa" class="project-card" id="project-ifa">
           <div class="project-card__image-container">
             <img
               src="UI/Ifa BG  img.png"
@@ -665,7 +646,7 @@
         </a>
 
         <!-- Sprance (Product) is temporarily hidden from the portfolio.
-        <a href="sprance.html" class="project-card" id="project-sprance">
+        <a href="sprance" class="project-card" id="project-sprance">
           <div class="project-card__image-container">
             <img
               src="images/Sprance images/image 2288 (1) (1).png"
@@ -692,7 +673,7 @@
       >
         <!-- 2. Caterpilllar studios (Motion design) -->
         <a
-          href="caterpillar.html"
+          href="caterpillar"
           class="project-card"
           id="project-caterpillar"
           data-category="motion-design"
@@ -718,7 +699,7 @@
 
         <!-- 3. Spendwise (Illustrations & Rigging) -->
         <a
-          href="spendwise.html"
+          href="spendwise"
           class="project-card"
           id="project-spendwise"
           data-category="character-animation"
@@ -746,7 +727,7 @@
 
         <!-- 4. No mile (Email templates) -->
         <a
-          href="no-mile.html"
+          href="no-mile"
           class="project-card"
           id="project-no-mile"
           data-category="email-templates"
@@ -770,7 +751,7 @@
 
         <!-- 6. Radiant glow (Email templates) -->
         <a
-          href="radiant-glow.html"
+          href="radiant-glow"
           class="project-card"
           id="project-radiant-glow"
           data-category="email-templates"
@@ -794,7 +775,7 @@
 
         <!-- 7. Haystack (Motion) -->
         <a
-          href="haystack-motion.html"
+          href="haystack-motion"
           class="project-card"
           id="project-haystack-motion"
           data-category="motion-design"
@@ -820,7 +801,7 @@
 
         <!-- 9. Numen (Illustrations & Rigging) -->
         <a
-          href="numen.html"
+          href="numen"
           class="project-card"
           id="project-numen"
           data-category="character-animation"
@@ -849,7 +830,7 @@
 
         <!-- 10. Open house cinemas (Email templates) -->
         <a
-          href="openhouse-cinemas.html"
+          href="openhouse"
           class="project-card"
           id="project-openhouse-cinemas"
           data-category="email-templates"
@@ -873,7 +854,7 @@
 
         <!-- 12. MKT (Illustrations & Rigging) -->
         <a
-          href="mkt.html"
+          href="mkt"
           class="project-card"
           id="project-mkt"
           data-category="illustrations"
@@ -897,7 +878,7 @@
 
         <!-- 14. Ifa (Motion design) -->
         <a
-          href="ifa-motion.html"
+          href="ifa-motion"
           class="project-card"
           id="project-ifa-motion"
           data-category="motion-design"
@@ -921,7 +902,7 @@
 
         <!-- 15. Baze air (Email templates) -->
         <a
-          href="baze-air.html"
+          href="baze-air"
           class="project-card"
           id="project-baze-air"
           data-category="email-templates"
@@ -945,7 +926,7 @@
 
         <!-- 16. Marigo furnitures (Email templates) -->
         <a
-          href="marigo-furnitures.html"
+          href="marigo"
           class="project-card"
           id="project-marigo-furnitures"
           data-category="email-templates"
@@ -971,18 +952,17 @@
 
     <template data-christmas>
       <canvas class="snowfall" aria-hidden="true"></canvas>
-      <div class="snowman" aria-hidden="true">
-        <img class="snowman__poster" src="images/snowman.png" alt="" width="272" height="326" />
-      </div>
-
-      <div class="christmas-tree">
-        <img class="christmas-tree__poster" src="images/christmas-tree.png" alt="" width="300" height="366" />
-      </div>
     </template>
 
     <!-- Footer -->
     <footer class="footer" id="footer">
       <div class="footer__divider"></div>
+      <nav class="footer__links" aria-label="Design portfolios">
+        <a href="product">Product Design</a>
+        <a href="motion">Motion Design</a>
+        <a href="character">Character Design</a>
+        <a href="email">Email Design</a>
+      </nav>
       <p class="footer__text">© 2026 Ola. All rights reserved.</p>
     </footer>
 
@@ -1008,83 +988,9 @@
         endChristmasOnSchedule();
       }
 
-      document.querySelectorAll(".bio__company-link").forEach((link) => {
-        const bio = link.closest(".bio__details");
-        const slot = link.querySelector(".bio__company-reveal");
-        const revealed = "bio__company-link--revealed";
-
-        function revealCompanyLogo() {
-          const style = getComputedStyle(link);
-          const logoSpace = parseFloat(style.getPropertyValue("--company-logo-space")) *
-            parseFloat(style.fontSize);
-          const textEnd = link.getBoundingClientRect().right - slot.getBoundingClientRect().width;
-          const overflow = textEnd + logoSpace > bio.getBoundingClientRect().right;
-          link.classList.toggle("bio__company-link--overflow", overflow);
-          link.classList.add(revealed);
-        }
-
-        link.addEventListener("pointerenter", revealCompanyLogo);
-        link.addEventListener("focus", () => {
-          if (link.matches(":focus-visible")) revealCompanyLogo();
-        });
-        link.addEventListener("pointerleave", () => {
-          if (!link.matches(":focus-visible")) link.classList.remove(revealed);
-        });
-        link.addEventListener("blur", () => {
-          if (!link.matches(":hover")) link.classList.remove(revealed);
-        });
-        window.addEventListener("resize", () => {
-          if (link.classList.contains(revealed)) revealCompanyLogo();
-        });
-      });
-
       const reduceButtonMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       );
-
-      document
-        .querySelectorAll(".social-chip, .send-mail-btn")
-        .forEach((link) => {
-          const label = link.querySelector(":scope > span");
-          if (!label || typeof label.animate !== "function") return;
-
-          const text = label.textContent.trim();
-          if (!link.hasAttribute("aria-label"))
-            link.setAttribute("aria-label", text);
-          const letters = Array.from(text, (character) => {
-            const letter = document.createElement("span");
-            letter.className = "button-letter";
-            letter.textContent = character;
-            return letter;
-          });
-          label.replaceChildren(...letters);
-
-          let animations = [];
-          link.addEventListener("pointerenter", (event) => {
-            if (event.pointerType === "touch") return;
-            animations.forEach((animation) => animation.cancel());
-            if (reduceButtonMotion.matches) return;
-
-            const orderedLetters = letters
-              .map((letter) => ({ letter, order: Math.random() }))
-              .sort((a, b) => a.order - b.order);
-            const stagger = letters.length > 1 ? 180 / (letters.length - 1) : 0;
-            animations = orderedLetters.map(({ letter }, index) =>
-              letter.animate(
-                [
-                  { opacity: 0, transform: "scale(0.5)" },
-                  { opacity: 1, transform: "scale(1)" },
-                ],
-                {
-                  duration: letters.length > 1 ? 320 : 500,
-                  delay: index * stagger,
-                  easing: "ease-out",
-                  fill: "backwards",
-                },
-              ),
-            );
-          });
-        });
 
       // Tab switching & state persistence logic
       const tabs = document.querySelectorAll(".tabs__item");
@@ -1459,179 +1365,10 @@
           settleCap(angle, angle === 0 ? 8 : -8);
         });
       }
-
-      // Dither hover effect for avatar
-      const avatarCanvas = document.getElementById("avatar");
-      if (avatarCanvas) {
-        const ctx = avatarCanvas.getContext("2d");
-        const defaultSrc = avatarCanvas.getAttribute("data-src-default");
-        const hoverSrc = avatarCanvas.getAttribute("data-src-hover");
-
-        let imgDefault = new Image();
-        let imgHover = new Image();
-
-        // 4x4 Bayer matrix
-        const bayerMatrix = [
-          [0, 8, 2, 10],
-          [12, 4, 14, 6],
-          [3, 11, 1, 9],
-          [15, 7, 13, 5],
-        ];
-
-        let ditherProgress = 0;
-        let ditherAnimationId = null;
-        let imagesLoaded = 0;
-
-        const renderDither = () => {
-          if (imagesLoaded < 2) return;
-
-          const w = avatarCanvas.width;
-          const h = avatarCanvas.height;
-
-          ctx.clearRect(0, 0, w, h);
-
-          // Draw default image
-          ctx.drawImage(imgDefault, 0, 0, w, h);
-
-          if (ditherProgress > 0) {
-            // Draw hover image onto offscreen canvas
-            const offCanvas = document.createElement("canvas");
-            offCanvas.width = w;
-            offCanvas.height = h;
-            const offCtx = offCanvas.getContext("2d");
-            offCtx.drawImage(imgHover, 0, 0, w, h);
-
-            const hoverData = offCtx.getImageData(0, 0, w, h);
-            const targetData = ctx.getImageData(0, 0, w, h);
-
-            // Threshold based on progress (0 to 1)
-            const threshold = ditherProgress * 17; // 17 because bayer matrix is 0-15
-
-            for (let y = 0; y < h; y++) {
-              for (let x = 0; x < w; x++) {
-                // Chunk size of 2 for a slightly chunkier retro dither look (retina screens)
-                const bayerY = Math.floor(y / 2) % 4;
-                const bayerX = Math.floor(x / 2) % 4;
-                const bayerValue = bayerMatrix[bayerY][bayerX];
-
-                if (bayerValue < threshold) {
-                  const idx = (y * w + x) * 4;
-                  const alphaHover = hoverData.data[idx + 3] / 255;
-
-                  if (alphaHover > 0) {
-                    const alphaBase = targetData.data[idx + 3] / 255;
-                    const outAlpha = alphaHover + alphaBase * (1 - alphaHover);
-
-                    targetData.data[idx] =
-                      (hoverData.data[idx] * alphaHover +
-                        targetData.data[idx] * alphaBase * (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 1] =
-                      (hoverData.data[idx + 1] * alphaHover +
-                        targetData.data[idx + 1] *
-                          alphaBase *
-                          (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 2] =
-                      (hoverData.data[idx + 2] * alphaHover +
-                        targetData.data[idx + 2] *
-                          alphaBase *
-                          (1 - alphaHover)) /
-                      outAlpha;
-                    targetData.data[idx + 3] = outAlpha * 255;
-                  }
-                }
-              }
-            }
-            ctx.putImageData(targetData, 0, 0);
-          }
-        };
-
-        const checkLoad = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 2) renderDither();
-        };
-
-        imgDefault.onload = checkLoad;
-        imgHover.onload = checkLoad;
-
-        imgDefault.src = defaultSrc;
-        imgHover.src = hoverSrc;
-
-        const animateDither = (target) => {
-          if (ditherAnimationId) cancelAnimationFrame(ditherAnimationId);
-
-          const step = () => {
-            const diff = target - ditherProgress;
-            if (Math.abs(diff) < 0.01) {
-              ditherProgress = target;
-              renderDither();
-              return;
-            }
-            ditherProgress += diff * 0.15; // Animation speed
-            renderDither();
-            ditherAnimationId = requestAnimationFrame(step);
-          };
-          step();
-        };
-
-        let returnTimer = null;
-        let isTouch = false;
-
-        const triggerReveal = () => {
-          if (returnTimer) {
-            clearTimeout(returnTimer);
-            returnTimer = null;
-          }
-          animateDither(1);
-          returnTimer = setTimeout(() => {
-            animateDither(0);
-            returnTimer = null;
-          }, 700);
-        };
-
-        avatarCanvas.addEventListener(
-          "touchstart",
-          () => {
-            isTouch = true;
-          },
-          { passive: true },
-        );
-
-        avatarCanvas.addEventListener("mouseenter", () => {
-          if (isTouch || window.matchMedia("(hover: none)").matches) return;
-          animateDither(1);
-        });
-
-        avatarCanvas.addEventListener("mouseleave", () => {
-          if (isTouch || window.matchMedia("(hover: none)").matches) return;
-          animateDither(0);
-        });
-
-        avatarCanvas.addEventListener("click", () => {
-          triggerReveal();
-        });
-
-        avatarCanvas.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            triggerReveal();
-          }
-        });
-      }
     </script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-        }
-      }
-    </script>
+    <script defer src="portfolio-intro.js"></script>
     <script type="module">
       if (Date.now() < christmasEnd) {
-        import("./snowman.js").catch(console.warn);
-        import("./christmas-tree.js").catch(console.warn);
         import("./snowfall.js").catch(console.warn);
       }
     </script>
